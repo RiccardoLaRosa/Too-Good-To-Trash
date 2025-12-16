@@ -34,6 +34,20 @@
                     </li>
                 </ul>
 
+                @guest
+                <a href="{{route('login')}}"><button class="btn btn-primary">Login</button></a>
+                <a href="{{route('register')}}"><button class="btn btn-primary">Registrati</button></a>
+                @endguest
+
+                @auth
+                    <form action="{{route('logout')}}" method="POST">
+                        @csrf
+                        <button type="submit" class="btn btn-danger">Logout</button>
+                    </form>
+                @endauth
+                    
+                
+
                 {{-- Barra di ricerca --}}
                 <form class="d-flex" role="search">
                     <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />

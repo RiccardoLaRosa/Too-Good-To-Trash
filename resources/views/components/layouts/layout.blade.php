@@ -9,6 +9,7 @@
 </head>
 <body>
     <x-layouts.navbar></x-layouts.navbar>
+    <x-layouts.alerts_session/>
     {{$slot}}
     <x-layouts.footer></x-layouts.footer>
 </body>
