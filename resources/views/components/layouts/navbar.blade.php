@@ -22,11 +22,13 @@
                             Articoli
                         </a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="{{route('articles.index')}}">Mostra Articoli</a></li>
-                            <li><a class="dropdown-item" href="{{route('articles.create')}}">Creazione</a></li>
+                            <li><a class="dropdown-item" href="{{ route('articles.index') }}">Mostra Articoli</a></li>
+                            @auth
+                            <li><a class="dropdown-item" href="{{ route('articles.create') }}">Creazione</a></li>
+                            @endauth
 
                             {{-- Da utilizzare per il checker --}}
-                            {{--<li>
+                            {{-- <li>
                                 <hr class="dropdown-divider">
                             </li>
                             <li><a class="dropdown-item" href="#">Something else here</a></li> --}}
@@ -34,19 +36,20 @@
                     </li>
                 </ul>
 
-                @guest
-                <a href="{{route('login')}}"><button class="btn btn-primary">Login</button></a>
-                <a href="{{route('register')}}"><button class="btn btn-primary">Registrati</button></a>
-                @endguest
-
+                {{-- Pulsanti --}}
                 @auth
-                    <form action="{{route('logout')}}" method="POST">
+                    <form action="{{ route('logout') }}" method="POST">
                         @csrf
-                        <button type="submit" class="btn btn-danger">Logout</button>
+                        <button type="submit" class="btn btn-danger me-3">Logout</button>
                     </form>
                 @endauth
-                    
-                
+
+                @guest
+                    <a class="nav-link me-3" href="{{ route('register') }}"><button class="btn btn-primary">Register</button></a>
+                    <a class="nav-link me-3" href="{{ route('login') }}"><button class="btn btn-primary">Login</button></a>
+                @endguest
+
+
 
                 {{-- Barra di ricerca --}}
                 <form class="d-flex" role="search">

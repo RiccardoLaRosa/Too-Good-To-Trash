@@ -1,9 +1,9 @@
 <x-layouts.layout>
-    <div class="d-flex justify-content-center align-items-center mt-5">
+    <div class="d-flex justify-content-center align-items-center mt-5 mb-5 px-0">
         <div class="col-8">
-            <h2>Benvenuto {{-- {{auth()->user()->name}} --}}</h2>
-            <p>Non hai ancora un account? <a href="{{ route('register') }}">Crealo qui!</a></p>
-            <form action="{{ route('login.store') }}" method="POST">
+            <h2 class="mb-3 text-center">Benvenuto {{-- {{auth()->user()->name}} --}}</h2>
+            <p class="mb-4 text-center mt-1 fs-4"> Non hai ancora un account? <a href="{{ route('register') }}">Crealo qui!</a></p>
+            <form action="{{ route('login.store') }}" method="POST" class="mx-auto p-5 border rounded shadow">
                 @csrf
 
                 {{-- Campo per Email --}}

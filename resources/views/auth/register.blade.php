@@ -1,9 +1,9 @@
 <x-layouts.layout>
-    <div class="d-flex justify-content-center align-items-center mt-5">
+    <div class="d-flex justify-content-center align-items-center mt-5 px-0">
         <div class="col-8">
-            <h2>Pagina di Registrazione</h2>
-            <p>Inserisci i tuoi dati</p>
-            <form action="{{ route('register.store') }}" method="POST">
+            <h2 class="mb-3 text-center">Pagina di Registrazione</h2>
+            <p class="mb-4 text-center mt-1 fs-4">Inserisci i tuoi dati</p>
+            <form action="{{ route('register.store') }}" method="POST" class="mx-auto p-5 border rounded shadow">
                 @csrf
 
                 {{-- Campo per Username --}}
