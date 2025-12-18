@@ -57,3 +57,14 @@ body {
 .btn-primary:hover {
     filter: brightness(.95);
 }
+
+.card-img-det {
+    height: 500px;
+    width: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+.pagination {
+    margin-left: 20px !important;
+}

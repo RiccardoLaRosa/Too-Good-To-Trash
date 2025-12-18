@@ -33,13 +33,25 @@
                             <li><a class="dropdown-item" href="#">Something else here</a></li> --}}
                         </ul>
                     </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Categorie
+                        </a>
+                        <ul class="dropdown-menu">
+                                @foreach ($categories as $category)
+                                    <li><a class="dropdown-item" href="{{route('byCategory', ['category'=>$category]) }}">{{$category->title}}</a></li>
+                                @endforeach
+                            </ul>
+                    </li>
                 </ul>
+                            
 
                 {{-- Pulsanti --}}
                 @auth
                     <form action="{{ route('logout') }}" method="POST" class="d-inline">
                         @csrf
-                        <button type="submit" class="btn btn-outline-danger app-pill">Logout</button>
+                        <button type="submit" class="btn btn-outline-danger app-pill me-3">Logout</button>
                     </form>
                 @endauth
 

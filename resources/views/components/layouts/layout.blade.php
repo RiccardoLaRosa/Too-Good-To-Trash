@@ -10,7 +10,7 @@
 </head>
 
 <body>
-    <x-layouts.navbar />
+    <x-layouts.navbar></x-layouts.navbar>
 
     <main class="py-4">
         <div class="container">

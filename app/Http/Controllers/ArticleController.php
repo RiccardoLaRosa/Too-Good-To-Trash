@@ -10,14 +10,15 @@ use App\Http\Requests\UpdateArticleRequest;
 class ArticleController extends Controller
 {
     public function welcome() {
+        $categories=Category::all();
         $articles=Article::orderBy('created_at','desc')->take(6)->get();
-    return view('welcome', compact('articles'));
+    return view('welcome', compact('articles','categories'));
     }
 
     public function index()
     {
-        $articles=Article::orderBy('created_at','desc')->take(6)->get();
-        return view('articles.index');
+        $articles=Article::orderBy('created_at','desc')->paginate(3);
+        return view('articles.index', compact('articles'));
     }
 
     /**
@@ -41,7 +42,7 @@ class ArticleController extends Controller
      */
     public function show(Article $article)
     {
-        //
+        return view('articles.show', compact('article'));
     }
 
     /**
