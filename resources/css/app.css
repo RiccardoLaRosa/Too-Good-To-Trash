@@ -1,2 +1,59 @@
 @import 'bootstrap';
 @import 'bootstrap-icons';
+
+:root {
+    --app-bg: #f6f7fb;
+    --app-text: #121417;
+    --app-muted: #6b7280;
+
+    --app-primary: #00a76f;
+    --app-primary-2: #3b82f6;
+       --app-card: #ffffff;
+
+    --app-radius: 18px;
+    --app-shadow: 0 10px 25px rgba(0, 0, 0, .06);
+}
+
+body {
+    background: var(--app-bg);
+    color: var(--app-text);
+}
+
+.app-navbar {
+    background: rgba(255, 255, 255, .85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 0, 0, .06);
+}
+
+.app-brand {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.app-pill {
+    border-radius: 999px !important;
+}
+
+.app-card {
+    background: var(--app-card);
+    border-radius: var(--app-radius);
+    box-shadow: var(--app-shadow);
+    border: 1px solid rgba(0, 0, 0, .06);
+}
+
+.app-hero {
+    border-radius: calc(var(--app-radius) + 10px);
+    background: linear-gradient(135deg, rgba(0, 167, 111, .12), rgba(59, 130, 246, .10));
+    border: 1px solid rgba(0, 0, 0, .06);
+}
+
+.btn-primary {
+    background: var(--app-primary);
+    border-color: var(--app-primary);
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+.btn-primary:hover {
+    filter: brightness(.95);
+}

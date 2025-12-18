@@ -3,17 +3,20 @@
 namespace App\Http\Controllers;
 
 use App\Models\Article;
+use App\Models\Category;
 use App\Http\Requests\StoreArticleRequest;
 use App\Http\Requests\UpdateArticleRequest;
 
 class ArticleController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    public function welcome() {
+        $articles=Article::orderBy('created_at','desc')->take(6)->get();
+    return view('welcome', compact('articles'));
+    }
+
     public function index()
     {
-        
+        $articles=Article::orderBy('created_at','desc')->take(6)->get();
         return view('articles.index');
     }
 
@@ -63,5 +66,10 @@ class ArticleController extends Controller
     public function destroy(Article $article)
     {
         //
+    }
+
+    public function byCategory(Category $category) {
+        $articles = $category->articles;
+        return view('article.byCategory', compact('category','articles')); 
     }
 }

@@ -1,7 +1,7 @@
 <div>
     <nav class="navbar navbar-expand-lg app-navbar sticky-top">
         <div class="container">
-            <a class="navbar-brand app-brand" href="/"> too good to trash</a>
+            <a class="navbar-brand app-brand" href="{{route('welcome')}}"> too good to trash</a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
                 aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -11,7 +11,7 @@
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->is('/') ? 'active' : '' }}" href="/">Home</a>
+                        <a class="nav-link" href="{{route('welcome')}}">Home</a>
                     </li>
 
                     {{-- Dropdown --}}
@@ -46,7 +46,7 @@
 
                 @guest
                     <a class="btn btn-outline-secondary app-pill me-2" href="{{ route('login') }}">Login</a>
-                    <a class="btn btn-primary app-pill" href="{{ route('register') }}">Register</a>
+                    <a class="btn btn-primary app-pill me-3" href="{{ route('register') }}">Register</a>
                 @endguest
 
                 {{-- Barra di ricerca --}}
