@@ -1,7 +1,7 @@
 <div>
     <nav class="navbar navbar-expand-lg app-navbar sticky-top">
         <div class="container">
-            <a class="navbar-brand app-brand" href="{{route('welcome')}}"> too good to trash</a>
+            <a class="navbar-brand app-brand" href="{{ route('welcome') }}"> too good to trash</a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
                 aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -10,12 +10,12 @@
 
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{route('welcome')}}">Home</a>
+                    <li class="nav-item app-nav-item">
+                        <a class="nav-link " href="{{ route('welcome') }}">Home</a>
                     </li>
 
                     {{-- Dropdown --}}
-                    <li class="nav-item dropdown">
+                    <li class="nav-item dropdown app-nav-item">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
                             aria-expanded="false">
                             Articoli
@@ -33,25 +33,27 @@
                             <li><a class="dropdown-item" href="#">Something else here</a></li> --}}
                         </ul>
                     </li>
-                    <li class="nav-item dropdown">
+                    <li class="nav-item dropdown app-nav-item">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
                             aria-expanded="false">
                             Categorie
                         </a>
                         <ul class="dropdown-menu">
-                                @foreach ($categories as $category)
-                                    <li><a class="dropdown-item" href="{{route('byCategory', ['category'=>$category]) }}">{{$category->title}}</a></li>
-                                @endforeach
-                            </ul>
+                            @foreach ($categories as $category)
+                                <li><a class="dropdown-item"
+                                        href="{{ route('byCategory', ['category' => $category]) }}">{{ $category->title }}</a>
+                                </li>
+                            @endforeach
+                        </ul>
                     </li>
                 </ul>
-                            
+
 
                 {{-- Pulsanti --}}
                 @auth
                     <form action="{{ route('logout') }}" method="POST" class="d-inline">
                         @csrf
-                        <button type="submit" class="btn btn-outline-danger app-pill me-3">Logout</button>
+                        <button type="submit" class="btn btn-outline-danger app-pill me-3 btn-logout">Logout</button>
                     </form>
                 @endauth
 

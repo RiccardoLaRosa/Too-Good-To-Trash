@@ -7,8 +7,9 @@
     --app-muted: #6b7280;
 
     --app-primary: #00a76f;
-    --app-primary-2: #3b82f6;
-       --app-card: #ffffff;
+    --app-primary-2: #6b8fbf;
+    --app-card: #ffffff;
+
 
     --app-radius: 18px;
     --app-shadow: 0 10px 25px rgba(0, 0, 0, .06);
@@ -19,10 +20,38 @@ body {
     color: var(--app-text);
 }
 
+
+/* NAVBAR */
 .app-navbar {
     background: rgba(255, 255, 255, .85);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(0, 0, 0, .06);
+}
+
+.app-nav-item {
+    position: relative;
+}
+
+/* solo per il bottone del logout */
+
+.btn-logout:hover,
+.btn-logout:focus {
+    background-color: #dc3545 !important;
+    color: #ffffff;
+    border-color: #dc3545 !important;
+}
+
+/* background al passaggio del mouse  */
+.app-nav-item>.nav-link {
+    border-radius: 999px;
+    padding: .4rem .75rem;
+    transition: border-color .15s ease, background-color .15s ease;
+    border: 1px solid transparent;
+}
+
+.app-nav-item>.nav-link:hover {
+    border-color: rgba(0, 167, 111, .06);
+    background-color: rgba(0, 167, 111, .06);
 }
 
 .app-brand {
@@ -54,8 +83,16 @@ body {
     font-weight: 700;
 }
 
-.btn-primary:hover {
-    filter: brightness(.95);
+/* salto bottone al passaggio + ombra */
+.btn {
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, .08);
+    background: var(--app-primary-2);
+    border-color: var(--app-primary-2);
 }
 
 .card-img-det {
@@ -67,4 +104,34 @@ body {
 
 .pagination {
     margin-left: 20px !important;
+
+}
+
+/* CAROSELLO  */
+.app-carousel .carousel-inner {
+    border-top-left-radius: var(--app-radius);
+    border-top-right-radius: var(--app-radius);
+    overflow: hidden;
+}
+
+.app-carousel-img {
+    height: 420px;
+    object-fit: cover;
+    object-position: center;
+}
+
+@media (max-width: 768px) {
+    .app-carousel-img {
+        height: 280px;
+    }
+}
+
+.app-price {
+    background: rgba(0, 167, 111, .10);
+    border: 1px solid rgba(0, 167, 111, .18);
+    color: var(--app-text);
+    padding: .35rem .6rem;
+    border-radius: 999px;
+    font-weight: 700;
+    white-space: nowrap;
 }
