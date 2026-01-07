@@ -70,6 +70,20 @@
 
                     </div>
 
+                    {{-- Bottoni Revisore --}}
+                    @if (auth()->user()->is_revisor)
+                        <div>
+                            <form action="" method="POST">
+                                @csrf
+                                <button class="btn btn-danger">Rifiuta</button>
+                            </form>
+                            <form action="" method="POST">
+                                @csrf
+                                <button class="btn btn-success">Accetta</button>
+                            </form>
+                        </div>
+
+                    @endif
                 </div>
 
             </div>
