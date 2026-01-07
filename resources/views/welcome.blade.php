@@ -92,7 +92,7 @@
 
         {{-- CARD INFORMATIVE --}}
         <section class="row g-3 mb-4">
-            <div class="col-md-4">
+            <div class="col-md-4 card-zoom">
                 <div class="app-card p-4 h-100 text-center">
                     <div class="app-step-icon mb-2"><i class="bi bi-box-seam"></i></div>
                     <h5 class="fw-bold mb-2">Pubblica</h5>
@@ -100,7 +100,7 @@
                 </div>
             </div>
 
-            <div class="col-md-4">
+            <div class="col-md-4 card-zoom">
                 <div class="app-card p-4 h-100 text-center">
                     <div class="app-step-icon mb-2"><i class="bi bi-compass"></i></div>
                     <h5 class="fw-bold mb-2">Cerca</h5>
@@ -108,7 +108,7 @@
                 </div>
             </div>
 
-            <div class="col-md-4">
+            <div class="col-md-4 card-zoom">
                 <div class="app-card p-4 h-100 text-center">
                     <div class="app-step-icon mb-2"><i class="bi bi-shield-check"></i></div>
                     <h5 class="fw-bold mb-2">Recupera</h5>
@@ -129,7 +129,7 @@
 
             <div class="row g-3">
                 @foreach ($articles as $article)
-                    <div class="col-12 col-md-6 col-lg-4">
+                    <div class="col-12 col-md-6 col-lg-4 card-zoom">
                         <article class="app-card app-listing-card h-100 overflow-hidden d-flex flex-column">
 
                             <a href="{{ route('articles.show', $article) }}" class="d-block app-thumb-wrap">

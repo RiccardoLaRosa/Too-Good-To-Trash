@@ -80,6 +80,13 @@ body {
     transition: transform 0.3s ease;
 }
 
+.card-zoom {
+    transition: transform 0.3s ease;
+}
+.card-zoom:hover {
+    transform: scale(1.035);
+}
+
 .app-logo:hover {
     transform: scale(1.15);
 }
