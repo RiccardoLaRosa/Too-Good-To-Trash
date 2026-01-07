@@ -1,137 +1,488 @@
-@import 'bootstrap';
-@import 'bootstrap-icons';
+@import "bootstrap";
+@import "bootstrap-icons";
 
+/* =========================
+   ROOT
+   ========================= */
 :root {
     --app-bg: #f6f7fb;
-    --app-text: #121417;
+    --app-surface: #ffffff;
+    --app-text: #111827;
     --app-muted: #6b7280;
 
-    --app-primary: #00a76f;
-    --app-primary-2: #6b8fbf;
-    --app-card: #ffffff;
+    /* BRAND GREEN */
+    --app-primary: #4F7D63;
+    --app-primary-2: #CFE3D7;
 
-
+    --app-border: rgba(17, 24, 39, 0.08);
+    --app-shadow: 0 10px 30px rgba(17, 24, 39, 0.10);
     --app-radius: 18px;
-    --app-shadow: 0 10px 25px rgba(0, 0, 0, .06);
 }
 
+/* =========================
+   BASE
+   ========================= */
 body {
-    background: var(--app-bg);
     color: var(--app-text);
+    background: var(--app-bg);
 }
 
-
-/* NAVBAR */
-.app-navbar {
-    background: rgba(255, 255, 255, .85);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(0, 0, 0, .06);
-}
-
-.app-nav-item {
-    position: relative;
-}
-
-/* solo per il bottone del logout */
-
-.btn-logout:hover,
-.btn-logout:focus {
-    background-color: #dc3545 !important;
-    color: #ffffff;
-    border-color: #dc3545 !important;
-}
-
-/* background al passaggio del mouse  */
-.app-nav-item>.nav-link {
-    border-radius: 999px;
-    padding: .4rem .75rem;
-    transition: border-color .15s ease, background-color .15s ease;
-    border: 1px solid transparent;
-}
-
-.app-nav-item>.nav-link:hover {
-    border-color: rgba(0, 167, 111, .06);
-    background-color: rgba(0, 167, 111, .06);
-}
-
-.app-brand {
-    font-weight: 800;
-    letter-spacing: -0.02em;
-}
-
-.app-pill {
-    border-radius: 999px !important;
-}
-
-.app-card {
-    background: var(--app-card);
-    border-radius: var(--app-radius);
-    box-shadow: var(--app-shadow);
-    border: 1px solid rgba(0, 0, 0, .06);
-}
-
-.app-hero {
-    border-radius: calc(var(--app-radius) + 10px);
-    background: linear-gradient(135deg, rgba(0, 167, 111, .12), rgba(59, 130, 246, .10));
-    border: 1px solid rgba(0, 0, 0, .06);
-}
-
+/* =========================
+   BOTTONI (override Bootstrap)
+   ========================= */
 .btn-primary {
     background: var(--app-primary);
     border-color: var(--app-primary);
+}
+
+.btn-primary:hover {
+    filter: brightness(0.95);
+}
+
+.btn-outline-primary {
+    color: var(--app-primary);
+    border-color: rgba(79, 125, 99, 0.45);
+}
+
+.btn-outline-primary:hover {
+    background: rgba(79, 125, 99, 0.10);
+    border-color: rgba(79, 125, 99, 0.55);
+    color: var(--app-primary);
+}
+
+/* Bottoni “a pillola” */
+.app-pill {
     border-radius: 999px;
-    font-weight: 700;
 }
 
-/* salto bottone al passaggio + ombra */
-.btn {
-    transition: transform .15s ease, box-shadow .15s ease;
+/* =========================
+   NAVBAR
+   ========================= */
+.app-navbar {
+    background: rgba(246, 247, 251, 0.75);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--app-border);
+    min-height: 72px;
 }
 
-.btn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 15px rgba(0, 0, 0, .08);
-    background: var(--app-primary-2);
-    border-color: var(--app-primary-2);
+/* Brand/Logo */
+.app-logo-wrap {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
 }
 
-.card-img-det {
-    height: 500px;
+.app-logo {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+}
+
+.app-logo-text {
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    color: rgba(17, 24, 39, 0.82);
+}
+
+/* Link navbar */
+.app-nav-item .nav-link {
+    color: rgba(17, 24, 39, 0.75);
+    font-weight: 600;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+.app-nav-item .nav-link:hover {
+    color: rgba(17, 24, 39, 0.95);
+}
+
+.app-nav-item .nav-link.active {
+    color: var(--app-primary);
+}
+
+/* Dropdown categorie con scroll */
+.app-dropdown-scroll {
+    max-height: 360px;
+    overflow: auto;
+}
+
+/* Search (desktop) */
+.app-search {
+    position: relative;
+    width: 240px;
+}
+
+.app-search-input {
     width: 100%;
-    object-fit: cover;
-    object-position: top;
+    height: 38px;
+    border-radius: 999px;
+    border: 1px solid var(--app-border);
+    padding: 0 42px 0 14px;
+    background: rgba(255, 255, 255, 0.85);
+    outline: none;
 }
 
-.pagination {
-    margin-left: 20px !important;
-
+.app-search-input:focus {
+    border-color: rgba(79, 125, 99, 0.45);
+    box-shadow: 0 0 0 .25rem rgba(79, 125, 99, 0.12);
 }
 
-/* CAROSELLO  */
-.app-carousel .carousel-inner {
-    border-top-left-radius: var(--app-radius);
-    border-top-right-radius: var(--app-radius);
+.app-search-icon {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(17, 24, 39, 0.65);
+}
+
+.app-search-icon:hover {
+    background: rgba(79, 125, 99, 0.12);
+    color: rgba(17, 24, 39, 0.9);
+}
+
+/* Bottone lingua */
+.app-lang-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    border: 1px solid var(--app-border);
+    background: rgba(255, 255, 255, 0.85);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(17, 24, 39, 0.75);
+}
+
+.app-lang-btn:hover {
+    background: rgba(79, 125, 99, 0.12);
+    color: var(--app-primary);
+}
+
+/* Stile base dropdown (menu lingua + categorie) */
+.dropdown-menu {
+    border-radius: 14px;
+    border: 1px solid var(--app-border);
+    box-shadow: 0 16px 40px rgba(17, 24, 39, 0.12);
+}
+
+/* Bottone logout */
+.btn-logout {
+    background: transparent;
+    border: 1px solid rgba(17, 24, 39, 0.12);
+    color: rgba(17, 24, 39, 0.75);
+}
+
+.btn-logout:hover {
+    background: rgba(17, 24, 39, 0.06);
+}
+
+/* =========================
+   HERO FIXED
+   ========================= */
+.app-hero-fixed {
+    position: relative;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    background-image: var(--app-hero-img);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    background-attachment: fixed;
     overflow: hidden;
 }
 
-.app-carousel-img {
-    height: 420px;
-    object-fit: cover;
-    object-position: center;
+.app-hero-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(1000px 600px at 20% 20%, rgba(79, 125, 99, 0.35), transparent 60%),
+        linear-gradient(to bottom, rgba(17, 24, 39, 0.80), rgba(17, 24, 39, 0.55), rgba(17, 24, 39, 0.78));
 }
 
-@media (max-width: 768px) {
-    .app-carousel-img {
-        height: 280px;
+.app-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Etichetta sopra al titolo (kicker) */
+.app-kicker {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(207, 227, 215, 0.18);
+    border: 1px solid rgba(207, 227, 215, 0.25);
+    color: rgba(255, 255, 255, 0.75);
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+/* Card in vetro dentro la hero */
+.app-glass-card {
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(14px);
+    color: rgba(255, 255, 255, 0.90);
+}
+
+.app-glass-card .text-secondary {
+    color: rgba(255, 255, 255, 0.65) !important;
+}
+
+.app-badge-soft {
+    color: rgba(17, 24, 39, 0.78) !important;
+}
+
+.app-featured {
+    border-radius: 16px;
+    height: 220px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+
+.app-price-lg {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.app-mini-stat {
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Su tablet/mobile l'effetto fixed spesso glitcha */
+@media (max-width: 1024px) {
+    .app-hero-fixed {
+        background-attachment: scroll;
+        background-position: center top;
     }
 }
 
-.app-price {
-    background: rgba(0, 167, 111, .10);
-    border: 1px solid rgba(0, 167, 111, .18);
-    color: var(--app-text);
-    padding: .35rem .6rem;
+/* =========================
+   CONTENUTO SOPRA HERO
+   ========================= */
+.app-content-over-hero {
+    position: relative;
+    z-index: 2;
+
+    margin-top: -96px;
+    padding-top: 96px;
+
+    background: var(--app-bg);
+    border-top-left-radius: 28px;
+    border-top-right-radius: 28px;
+}
+
+/* =========================
+   CARDS / UI
+   ========================= */
+.app-card {
+    background: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: var(--app-radius);
+    box-shadow: var(--app-shadow);
+}
+
+.app-step-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(79, 125, 99, 0.12);
+    color: var(--app-primary);
+    font-size: 1.2rem;
+}
+
+/* Card categorie */
+.app-cat-tile {
+    text-decoration: none;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.app-cat-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(17, 24, 39, 0.14);
+}
+
+/* Card annunci */
+.app-thumb-wrap {
+    position: relative;
+}
+
+.app-thumb {
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.app-thumb-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 6px 10px;
     border-radius: 999px;
+    background: rgba(17, 24, 39, 0.78);
+    color: #fff;
+    font-size: 0.75rem;
     font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.app-title-link {
+    text-decoration: none;
+    color: var(--app-text);
+}
+
+.app-title-link:hover {
+    color: var(--app-primary);
+}
+
+.app-price {
+    font-weight: 800;
+    color: var(--app-primary);
     white-space: nowrap;
+}
+
+.app-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 6px 12px;
+    background: rgba(79, 125, 99, 0.10);
+    border: 1px solid rgba(79, 125, 99, 0.18);
+    color: rgba(17, 24, 39, 0.78);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.app-link {
+    color: rgba(17, 24, 39, 0.65);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.app-link:hover {
+    color: var(--app-primary);
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+.app-footer {
+    background: #ffffff;
+    border-top: 1px solid var(--app-border);
+}
+
+.app-footer-logo {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+.app-footer-link {
+    color: rgba(17, 24, 39, 0.60);
+    text-decoration: none;
+    transition: color .15s ease;
+}
+
+.app-footer-link:hover {
+    color: var(--app-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* =========================
+   TICKER / NASTRO
+   ========================= */
+.app-ticker {
+    margin-top: 10px;
+    margin-bottom: 22px;
+}
+
+.app-ticker-inner {
+    position: relative;
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--app-border);
+    border-radius: 999px;
+    box-shadow: var(--app-shadow);
+    backdrop-filter: blur(10px);
+    padding: 10px 0;
+}
+
+
+/* La riga unica che scorre */
+.app-ticker-row {
+    display: flex;
+    flex-wrap: nowrap;
+    width: max-content;
+    will-change: transform;
+    animation: app-ticker-scroll 26s linear infinite;
+}
+
+/* Track duplicati (non vanno a capo) */
+.app-ticker-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    white-space: nowrap;
+    padding-left: 20px;
+    flex-shrink: 0;
+}
+
+.app-ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    color: rgba(17, 24, 39, 0.78);
+    font-size: 0.95rem;
+}
+
+.app-ticker-item i {
+    color: var(--app-primary);
+    font-size: 1rem;
+}
+
+.app-ticker-dot {
+    color: rgba(17, 24, 39, 0.35);
+    font-weight: 900;
+}
+
+/* Animazione scorrimento */
+@keyframes app-ticker-scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* =========================
+    PAGINATORE
+       ========================= */
+.pagination {
+    margin-left: 20px !important;
+
 }

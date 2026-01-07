@@ -12,11 +12,11 @@
 <body>
     <x-layouts.navbar></x-layouts.navbar>
 
-    <main class="py-4">
-        <div class="container">
+    <main>
+
             <x-layouts.alerts_session />
             {{ $slot }}
-        </div>
+
     </main>
 
     <x-layouts.footer />
