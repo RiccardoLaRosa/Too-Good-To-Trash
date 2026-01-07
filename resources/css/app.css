@@ -77,6 +77,11 @@ body {
     width: 34px;
     height: 34px;
     object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.app-logo:hover {
+    transform: scale(1.15);
 }
 
 .app-logo-text {

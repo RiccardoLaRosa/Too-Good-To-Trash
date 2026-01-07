@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Article extends Model
 {
-    protected $fillable = ['title','description','price','image','user_id','category_id'];
+    protected $fillable = ['title','description','price','image','user_id','category_id', 'is_accepted'];
 
     public function category() {
         return $this->belongsTo(Category::class);
