@@ -1,5 +1,9 @@
 <x-layouts.layout>
 <div class="container app-card p-3 p-lg-4 overflow-hidden">
+
+    <h1> Bacheca Revisori</h1>
+        <h4> Articoli da revisionare</h4>
+
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
                     <thead class="table-light">

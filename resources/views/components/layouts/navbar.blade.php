@@ -4,8 +4,7 @@
         {{-- SINISTRA: articoli e categorie --}}
         <ul class="navbar-nav mb-0 d-flex flex-row gap-1">
             <li class="nav-item app-nav-item">
-                <a class="nav-link"
-                   href="{{ route('articles.index') }}">
+                <a class="nav-link" href="{{ route('articles.index') }}">
                     Articoli
                 </a>
             </li>
@@ -36,9 +35,10 @@
         {{-- DESTRA: ricerca - lingua - tasti auth --}}
         <div class="d-flex align-items-center gap-3 justify-content-end">
 
-            <form class="app-search d-none d-lg-block" role="search" action="{{ route('articles.index') }}" method="GET">
+            <form class="app-search d-none d-lg-block" role="search" action="{{ route('articles.index') }}"
+                method="GET">
                 <input class="app-search-input" type="search" name="q" value="{{ request('q') }}"
-                       placeholder="Cerca annunci">
+                    placeholder="Cerca annunci">
                 <button class="app-search-icon" type="submit">
                     <i class="bi bi-search"></i>
                 </button>
@@ -73,6 +73,17 @@
                     @csrf
                     <button class="btn btn-logout app-pill btn-sm">Esci</button>
                 </form>
+                <div>
+                    @if (auth()->user()->is_revisor)
+                        <a class="btn btn-outline-primary app-pill btn-sm" href="{{ route('revisor.index') }}">Bacheca
+                            Revisori</a>
+
+                        <span
+                            class = "translate-middle badge rounded-pill bg-danger ms-2 ">{{ \App\Models\Article::toBeRevisedCount() }}
+                        </span>
+                    @endif
+                </div>
+
             @endauth
         </div>
 

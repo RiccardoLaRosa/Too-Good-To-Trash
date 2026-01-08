@@ -9,6 +9,13 @@ Route::get('/category/{category}', [ArticleController::class, 'byCategory'])->na
 
 Route::get('/articles/create', [ArticleController::class, 'create'])->name('articles.create')->middleware('auth');
 Route::resource('articles', ArticleController::class)->except('create');
-//Rotta Revisore
 
-Route::get('/revisor/index', [RevisorController::class, 'index'])->name('revisor.index')->middleware('auth');
+//Rotta Revisore
+Route::get('/revisor/index', [RevisorController::class, 'index'])->name('revisor.index')->middleware(['isRevisor']);
+
+//Rotta accettazione articoli
+Route::patch('/accept/{article}', [RevisorController::class,'accept'])->name('accept')->middleware(['isRevisor']);
+Route::patch('/reject/{article}', [RevisorController::class,'reject'])->name('reject')->middleware(['isRevisor']);
+
+
+Route::post('/contact/revisor', [RevisorController::class,'becomeRevisor'])->name('contact.revisor')->middleware('auth');

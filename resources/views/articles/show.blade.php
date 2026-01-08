@@ -1,6 +1,5 @@
 <x-layouts.layout>
     <div class="container py-4">
-
         <div class="row justify-content-center">
             <div class="col-12 col-lg-8">
 
@@ -70,20 +69,24 @@
 
                     </div>
 
-                    {{-- Bottoni Revisore --}}
-                    @if (auth()->user()->is_revisor)
-                        <div>
-                            <form action="" method="POST">
-                                @csrf
-                                <button class="btn btn-danger">Rifiuta</button>
-                            </form>
-                            <form action="" method="POST">
-                                @csrf
-                                <button class="btn btn-success">Accetta</button>
-                            </form>
-                        </div>
+                    <div class = "d-flex justify-content-around m-4 ">
 
-                    @endif
+                        {{-- Bottoni Revisore --}}
+                        @if (auth()->user()->is_revisor)
+                            <form action="{{ route('reject', $article) }}" method="POST">
+                                @csrf
+                                @method('PATCH')
+                                <button class="btn btn-danger px-5">Rifiuta</button>
+                            </form>
+                            <form action="{{ route('accept', $article) }}" method="POST">
+                                @csrf
+                                @method('PATCH')
+                                <button class="btn btn-success px-5">Accetta</button>
+                            </form>
+                        @endif
+
+                    </div>
+
                 </div>
 
             </div>
