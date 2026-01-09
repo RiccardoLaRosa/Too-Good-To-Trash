@@ -35,9 +35,10 @@
         {{-- DESTRA: ricerca - lingua - tasti auth --}}
         <div class="d-flex align-items-center gap-3 justify-content-end">
 
-            <form class="app-search d-none d-lg-block" role="search" action="{{ route('articles.index') }}"
+            <form class="app-search d-none d-lg-block" role="search" action="{{ route('article.searched') }}"
                 method="GET">
-                <input class="app-search-input" type="search" name="q" value="{{ request('q') }}"
+
+                <input class="app-search-input" type="search" name="query" value=""
                     placeholder="Cerca annunci">
                 <button class="app-search-icon" type="submit">
                     <i class="bi bi-search"></i>

@@ -3,9 +3,16 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Laravel\Scout\Searchable;
+
+// Se modifichi questo modello lancia
+// php artisan scout:flush "Article"
+// php artisan scout:import "Article"
 
 class Article extends Model
 {
+    use Searchable;
+
     protected $fillable = ['title', 'description', 'price', 'image', 'user_id', 'category_id', 'is_accepted'];
 
     public function category()
@@ -22,11 +29,23 @@ class Article extends Model
     {
         $this->is_accepted = $value;
         $this->save();
+
         return true;
     }
 
     public static function toBeRevisedCount()
     {
         return Article::where('is_accepted', null)->count();
+    }
+
+    public function toSearchableArray()
+    {
+        return [
+            'id' => $this->id,
+            'title' => $this->title,
+            'description' => $this->description,
+            'category' => $this->category,
+            'is_accepted' => $this->is_accepted,
+        ];
     }
 }

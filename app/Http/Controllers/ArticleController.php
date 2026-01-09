@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Article;
 use App\Models\Category;
+use Illuminate\Http\Request;
 use App\Http\Requests\StoreArticleRequest;
 use App\Http\Requests\UpdateArticleRequest;
 
@@ -71,6 +72,24 @@ class ArticleController extends Controller
 
     public function byCategory(Category $category) {
         $articles = $category->articles;
-        return view('article.byCategory', compact('category','articles')); 
+        return view('article.byCategory', compact('category','articles'));
     }
+
+
+    public function searchArticles (Request $request){
+
+        $query = $request->input('query');
+
+        $articles = Article::search($query)->where('is_accepted', true)->paginate (10);
+        dd($articles);
+
+        $num_searched = $articles->total();
+
+
+        return view('article.searched', compact ('articles', 'query','num_searched') );
+
+    }
+
+
+
 }

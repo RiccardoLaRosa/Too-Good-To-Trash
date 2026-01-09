@@ -45,13 +45,13 @@
                     @endforeach
                 </ul>
             </div>
+            @auth
 
             <div class="col-lg-3">
                 <h4 class="fw-semibold mb-2">Diventa Revisore </h4>
                 <p class="text-secondary small mb-2">
                     Inserisci la tua mail per diventare revisore!
                 </p>
-
                 <form action="{{ route('contact.revisor') }}" class="d-flex flex-column gap-2" method="POST">
                     @csrf
                     <div class="input-group">
@@ -64,22 +64,27 @@
                         @enderror
                     </div>
 
+
+
+
+
                     <div class="input-group">
                         <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
                         <input type="email" class=" text-secondary form-control @error('email') is-invalid @enderror"
-                            value="{{ auth()->user()->email }}" name="email" readonly >
+                        value="{{ auth()->user()->email }}" name="email" readonly >
                         @error('email')
-                            <div class="invalid-feedback"> {{ $message }}</div>
+                        <div class="invalid-feedback"> {{ $message }}</div>
                         @enderror
                     </div>
 
                     <a href="#bottom">
-                    <button class="btn btn-dark app-pill" type="submit">invia</button>
+                        <button class="btn btn-dark app-pill" type="submit">invia</button>
                     </a>
 
                     @if (session('bomba'))
-                        <div class="alert alert-success">{{ session('bomba') }}</div>
+                    <div class="alert alert-success">{{ session('bomba') }}</div>
                     @endif
+                    @endauth
                 </form>
             </div>
         </div>
