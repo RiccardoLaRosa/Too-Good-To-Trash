@@ -12,6 +12,7 @@
 
     /* BRAND GREEN */
     --app-primary: #48a771;
+    --app-revisor: #3076b8;
     --app-primary-2: #CFE3D7;
 
     --app-border: rgba(17, 24, 39, 0.08);
@@ -55,6 +56,11 @@ h1, h2, h3, .app-title, .logo {
     border-color: rgba(79, 125, 99, 0.55);
     color: var(--app-primary);
 }
+
+ .btn-revisor {
+     background: var(--app-revisor);
+    border-color: var(--app-revisor);
+ }
 
 /* Bottoni “a pillola” */
 .app-pill {
@@ -562,3 +568,4 @@ h1, h2, h3, .app-title, .logo {
     height:100px;
     object-fit:cover;
 }
+

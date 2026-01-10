@@ -73,7 +73,7 @@
 
                         {{-- Bottoni Revisore --}}
                         @auth
-                            @if (auth()->user()->is_revisor && $article->is_accepted == null)
+                            @if (auth()->user()->is_revisor && $article->is_accepted === null)
                                 <form action="{{ route('reject', $article) }}" method="POST">
                                     @csrf
                                     @method('PATCH')
