@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Tag;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Database\Seeders\CategorySeeder;
@@ -24,5 +25,9 @@ class DatabaseSeeder extends Seeder
         ]); */
 
         $this->call([CategorySeeder::class]);
+
+        Tag::create(['message'=>'Novità']);
+        Tag::create(['message'=>'Popolare']);
+        Tag::create(['message'=>'Vetrina']);
     }
 }

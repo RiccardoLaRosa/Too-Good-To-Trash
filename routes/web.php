@@ -23,3 +23,6 @@ Route::post('/contact/revisor', [RevisorController::class,'becomeRevisor'])->nam
 
 //Rotta per la ricerca full text degli articoli
 Route::get('/search/article', [ArticleController::class,'searchArticles'])->name('article.searched');
+
+//Rotta per Comando automatizzato is_revisor
+Route::get('/make/revisor/{user}', [RevisorController::class,'makeRevisor'])->name('make.revisor');

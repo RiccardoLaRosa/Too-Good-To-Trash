@@ -3,7 +3,7 @@
         <div class="row g-4">
             <div class="col-lg-4">
                 <div class="d-flex align-items-center gap-2 mb-2">
-                    <img src="{{ asset('img/logo/logo.png') }}" alt="Logo" class="app-footer-logo">
+                    <img src="{{ asset('img/logo/logo_trash.png') }}" alt="Logo" class="app-footer-logo">
                     <div class="fw-bold">Too Good to Trash</div>
                 </div>
                 <p class="text-secondary mb-3">
@@ -45,48 +45,52 @@
                     @endforeach
                 </ul>
             </div>
-            @auth
 
-            <div class="col-lg-3">
-                <h4 class="fw-semibold mb-2">Diventa Revisore </h4>
-                <p class="text-secondary small mb-2">
-                    Inserisci la tua mail per diventare revisore!
-                </p>
-                <form action="{{ route('contact.revisor') }}" class="d-flex flex-column gap-2" method="POST">
-                    @csrf
-                    <div class="input-group">
-                        <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
-                        <input type="text" class=" text-secondary form-control @error('name') is-invalid @enderror"
-                            value="  {{ auth()->user()->name }}" name="name" readonly >
+            {{-- Form Iscrizione Pagina --}}
 
-                        @error('name')
-                            <div class="invalid-feedback"> {{ $message }}</div>
-                        @enderror
-                    </div>
+            
 
+                <div class="col-lg-3">
+                    <h4 class="fw-semibold mb-2">Diventa Revisore </h4>
+                    <p class="text-secondary small mb-2">
+                        Inserisci la tua mail per diventare revisore!
+                    </p>
+                    <form action="{{ route('contact.revisor') }}" class="d-flex flex-column gap-2" method="POST">
+                        @csrf
 
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                            <input type="text" class=" text-secondary form-control @error('name') is-invalid @enderror"
+                                @if(auth()->check()) value="  {{ auth()->user()->name }} @endif" name="name" readonly>
 
+                            @error('name')
+                                <div class="invalid-feedback"> {{ $message }}</div>
+                            @enderror
+                        </div>
 
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                            <input type="email" class=" text-secondary form-control @error('email') is-invalid @enderror"
+                                @if(auth()->check()) value="{{ auth()->user()->email }} @endif" name="email" readonly>
+                            @error('email')
+                                <div class="invalid-feedback"> {{ $message }}</div>
+                            @enderror
+                        </div>
 
-                    <div class="input-group">
-                        <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
-                        <input type="email" class=" text-secondary form-control @error('email') is-invalid @enderror"
-                        value="{{ auth()->user()->email }}" name="email" readonly >
-                        @error('email')
-                        <div class="invalid-feedback"> {{ $message }}</div>
-                        @enderror
-                    </div>
+                        <a href="#bottom">
+                            @if(auth()->check())
+                                <button class="btn btn-dark app-pill mt-2 px-5" type="submit">invia</button>
+                            @else
+                                <a href="{{ route('register') }}"><button class="btn btn-dark app-pill mt-2 px-5" type="submit">Accedi o Registrati</button></a>
+                            @endif
+                        </a>
 
-                    <a href="#bottom">
-                        <button class="btn btn-dark app-pill" type="submit">invia</button>
-                    </a>
+                        @if (session('bomba'))
+                            <div class="alert alert-success">{{ session('bomba') }}</div>
+                        @endif
+                    </form>
+                </div>
 
-                    @if (session('bomba'))
-                    <div class="alert alert-success">{{ session('bomba') }}</div>
-                    @endif
-                    @endauth
-                </form>
-            </div>
         </div>
 
         <hr class="my-4">

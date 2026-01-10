@@ -2,44 +2,48 @@
 
     <div class= "container">
 
-        <h1 > Risultati della ricerca " {{$query}} " : {{$num_searched}}</h1>
+        <h1 class="my-4" > Risultati della ricerca " {{$query}} " : {{$num_searched}}</h1>
 
          @forelse ($articles as $article)
-                    <div class="col-12 col-md-6 col-lg-4 card-zoom">
-                        <article class="app-card app-listing-card h-100 overflow-hidden d-flex flex-column">
+                   <div class="list-group-item list-group-item-dark mb-3 rounded d-flex align-items-center justify-content-between card-zoom">
 
-                            <a href="{{ route('articles.show', $article) }}" class="d-block app-thumb-wrap">
-                                <img src="https://picsum.photos/900/700"
-                                     class="w-100 app-thumb"
-                                     alt="Immagine annuncio">
-                            </a>
+                        <!-- Immagine -->
+                        <img src="https://picsum.photos/900/700?random=11" alt="{{ $article->title }}"
+                            class="img-fluid rounded me-3 img-index">
 
-                            <div class="p-3 d-flex flex-column flex-grow-1">
-                                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                                    <h5 class="mb-0">
-                                        <a href="{{ route('articles.show', $article) }}" class="app-title-link">
-                                            {{ $article->title }}
-                                        </a>
-                                    </h5>
-                                    <span class="app-price">{{ $article->price }} €</span>
-                                </div>
+                        <!-- Testo -->
+                        <div class="flex-grow-1 me-3">
+                            <div class="d-flex align-items-center mb-1">
+                                <h5 class="text-black fw-semibold mb-0 me-2 fs-4">{{ $article->title }}</h5>
 
-                                <p class="text-secondary small mb-3 app-clamp-2">
-                                    {{ $article->description }}
-                                </p>
+                                {{-- Badge --}}
+                                @foreach ($article->tags as $tag)
+                                    @if ($tag->id == 1)
+                                        <span class="badge bg-success me-2 fs-6">Novità</span>
+                                    @endif
 
-                                <div class="d-flex justify-content-between align-items-center gap-2 mt-auto">
-                                    <a href="{{ route('byCategory', $article->category) }}" class="app-chip">
-                                        {{ $article->category->title }}
-                                    </a>
+                                    @if ($tag->id == 2)
+                                        <span class="badge bg-warning me-2 fs-6">Popolare</span>
+                                    @endif
 
-                                    <a href="{{ route('articles.show', $article) }}" class="app-link">
-                                        Dettaglio →
-                                    </a>
-                                </div>
+                                    @if ($tag->id == 3)
+                                        <span class="badge bg-danger me-2 fs-6">Vetrina</span>
+                                    @endif
+                                @endforeach
+
+                                {{-- Badge Cat6egoria --}}
+                                <span class="badge bg-secondary me-2 fs-6">{{ $article->category->title }}</span>
+
                             </div>
 
-                        </article>
+                            {{-- Descizione --}}
+                            <p class="text-secondary mb-0 small text-black fs-6">{{ Str::limit($article->description, 300) }}</p>
+
+                        </div>
+
+                        <!-- Pulsante -->
+                        <a href="{{ route('articles.show', $article) }}" class="btn btn-primary btn-sm pe-4 ps-4 py-2 fs-5 fw-semibold me-3">Leggi</a>
+
                     </div>
                     @empty
 

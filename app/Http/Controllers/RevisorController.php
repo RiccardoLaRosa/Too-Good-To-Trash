@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use App\Models\Article;
 use App\Mail\BecomeRevisor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Artisan;
 use Symfony\Contracts\Service\Attribute\Required;
 
 class RevisorController extends Controller
@@ -19,13 +21,13 @@ class RevisorController extends Controller
     public function accept (Article $article) {
 
         $article->setAccepted(true);
-        return redirect()->back()->with('success',"Hai accettato l'articolo $article->title");
+        return redirect()->route('revisor.index')->with('success',"Hai accettato l'articolo $article->title");
 
     }
     public function reject (Article $article) {
 
         $article->setAccepted(false);
-        return redirect()->back()->with('alert',"Hai rifiutato l'articolo $article->title");
+        return redirect()->route('revisor.index')->with('alert',"Hai rifiutato l'articolo $article->title");
 
     }
 
@@ -41,5 +43,11 @@ class RevisorController extends Controller
         return redirect()->back()->with('bomba', 'Bomba! Hai richiesto di diventare Revisore... Le faremo sapere! ');
     }
 
+    
+    /* Rendere un Utente Revisore */
+    public function makeRevisor(User $user) {
+        Artisan::call('app:make-user-revisor', ['email' => $user->email]);
+        return redirect()->back();
+    }
 
 }

@@ -1,5 +1,5 @@
 <x-layouts.layout>
-<div class="container app-card p-3 p-lg-4 overflow-hidden">
+<div class="container app-card p-3 p-lg-4 overflow-hidden mt-5">
 
     <h1> Bacheca Revisori</h1>
         <h4> Articoli da revisionare</h4>

@@ -1,7 +1,7 @@
 <x-layouts.layout>
 
     {{-- HERO --}}
-    <header class="app-hero-fixed" style="--app-hero-img: url('{{ asset('img/hero/12.png') }}');">
+    <header class="app-hero-fixed" style="--app-hero-img: url('{{ asset('img/hero/12.webp') }}');">
         <div class="app-hero-overlay"></div>
 
         <div class="container app-hero-content">
