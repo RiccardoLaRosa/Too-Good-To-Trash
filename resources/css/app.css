@@ -1,16 +1,16 @@
 @import "bootstrap";
 @import "bootstrap-icons";
 
-/* =========================
-   ROOT
-   ========================= */
+/* =========================================================
+   00 · ROOT (variabili tema)
+   ========================================================= */
 :root {
     --app-bg: #f6f7fb;
     --app-surface: #ffffff;
     --app-text: #111827;
     --app-muted: #6b7280;
 
-    /* BRAND GREEN */
+    /* BRAND */
     --app-primary: #48a771;
     --app-revisor: #3076b8;
     --app-primary-2: #CFE3D7;
@@ -20,23 +20,27 @@
     --app-radius: 18px;
 }
 
-/* =========================
-   BASE
-   ========================= */
+/* =========================================================
+   01 · BASE
+   ========================================================= */
 body {
     color: var(--app-text);
     background: var(--app-bg);
     font-family: 'Open Sans', sans-serif;
 }
 
-h1, h2, h3, .app-title, .logo {
+h1,
+h2,
+h3,
+.app-title,
+.logo {
     font-family: 'Raleway', sans-serif;
     font-weight: 700;
 }
 
-/* =========================
-   BOTTONI (override Bootstrap)
-   ========================= */
+/* =========================================================
+   02 · BUTTONS (override Bootstrap)
+   ========================================================= */
 .btn-primary {
     background: var(--app-primary);
     border-color: var(--app-primary);
@@ -57,19 +61,44 @@ h1, h2, h3, .app-title, .logo {
     color: var(--app-primary);
 }
 
- .btn-revisor {
-     background: var(--app-revisor);
+.btn-revisor {
+    background: var(--app-revisor);
     border-color: var(--app-revisor);
- }
+    color: #fff;
+}
+
+.btn-logout {
+    background: transparent;
+    border: 1px solid rgba(17, 24, 39, 0.12);
+    color: rgba(17, 24, 39, 0.75);
+}
+
+.btn-logout:hover {
+    background: rgba(17, 24, 39, 0.06);
+    border-color: #dc3545;
+    /* rosso Bootstrap danger */
+    color: #dc3545;
+}
 
 /* Bottoni “a pillola” */
 .app-pill {
     border-radius: 999px;
 }
 
-/* =========================
-   NAVBAR
-   ========================= */
+/* hoover bottone revisore */
+.btn-revisor:hover,
+.btn-revisor:focus {
+    background-color: #2563a6;
+    border-color: #2563a6;
+    color: #fff;
+    opacity: 1;
+}
+
+
+
+/* =========================================================
+   03 · NAVBAR (layout + componenti)
+   ========================================================= */
 .app-navbar {
     background: rgba(246, 247, 251, 0.75);
     backdrop-filter: blur(12px);
@@ -77,7 +106,13 @@ h1, h2, h3, .app-title, .logo {
     min-height: 72px;
 }
 
-/* Brand/Logo */
+
+.app-navbar .navbar-brand {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+/* Brand/Logo (NAVBAR) */
 .app-logo-wrap {
     text-decoration: none;
     display: inline-flex;
@@ -86,17 +121,10 @@ h1, h2, h3, .app-title, .logo {
 }
 
 .app-logo {
-    width: 100%;
+    width: auto;
     height: 60px;
     object-fit: contain;
     transition: transform 0.3s ease;
-}
-
-.card-zoom {
-    transition: transform 0.3s ease;
-}
-.card-zoom:hover {
-    transform: scale(1.035);
 }
 
 .app-logo:hover {
@@ -113,67 +141,49 @@ h1, h2, h3, .app-title, .logo {
 .app-nav-item .nav-link {
     color: rgba(17, 24, 39, 0.75);
     font-weight: 600;
-    padding-left: 12px;
-    padding-right: 12px;
+    padding: 8px 10px;
+
+    position: relative;
+    border-radius: 999px;
+    transition: background-color .18s ease, color .18s ease, transform .18s ease;
 }
 
 .app-nav-item .nav-link:hover {
+    background: rgba(79, 125, 99, 0.10);
     color: rgba(17, 24, 39, 0.95);
+    transform: translateY(-1px);
 }
 
+
 .app-nav-item .nav-link.active {
+    background: rgba(79, 125, 99, 0.12);
     color: var(--app-primary);
 }
 
-/* Dropdown categorie con scroll */
+
 .app-dropdown-scroll {
     max-height: 360px;
     overflow: auto;
 }
 
-/* Search (desktop) */
-.app-search {
-    position: relative;
-    width: 240px;
+/* Parte destra wrappata */
+.app-right-stack {
+    display: inline-flex;
+    padding: 0 !important;
+    gap: 8px;
 }
 
-.app-search-input {
-    width: 100%;
-    height: 38px;
-    border-radius: 999px;
-    border: 1px solid var(--app-border);
-    padding: 0 42px 0 14px;
-    background: rgba(255, 255, 255, 0.85);
-    outline: none;
+/* Bottoni navbar più piccoli */
+.app-navbar .btn {
+    font-size: 0.95rem !important;
+    padding: 0.35rem 0.75rem !important;
+    line-height: 1.2;
 }
 
-.app-search-input:focus {
-    border-color: rgba(79, 125, 99, 0.45);
-    box-shadow: 0 0 0 .25rem rgba(79, 125, 99, 0.12);
-}
-
-.app-search-icon {
-    position: absolute;
-    right: 6px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 32px;
-    height: 32px;
-    border: 0;
-    border-radius: 999px;
-    background: transparent;
-    color: rgba(17, 24, 39, 0.65);
-}
-
-.app-search-icon:hover {
-    background: rgba(79, 125, 99, 0.12);
-    color: rgba(17, 24, 39, 0.9);
-}
-
-/* Bottone lingua */
+/* Bottone lingua / icone (lingua + search) */
 .app-lang-btn {
-    width: 38px;
-    height: 38px;
+    width: 24px;
+    height: 24px;
     border-radius: 999px;
     border: 1px solid var(--app-border);
     background: rgba(255, 255, 255, 0.85);
@@ -181,6 +191,8 @@ h1, h2, h3, .app-title, .logo {
     align-items: center;
     justify-content: center;
     color: rgba(17, 24, 39, 0.75);
+    padding: 0 !important;
+
 }
 
 .app-lang-btn:hover {
@@ -188,35 +200,27 @@ h1, h2, h3, .app-title, .logo {
     color: var(--app-primary);
 }
 
-/* Stile base dropdown (menu lingua + categorie) */
+/* Dropdown  */
 .dropdown-menu {
     border-radius: 14px;
     border: 1px solid var(--app-border);
     box-shadow: 0 16px 40px rgba(17, 24, 39, 0.12);
 }
 
-/* Bottone logout */
-.btn-logout {
-    background: transparent;
-    border: 1px solid rgba(17, 24, 39, 0.12);
-    color: rgba(17, 24, 39, 0.75);
+/* Badge notifica revisore (agganciato al bottone) */
+.app-badge-notify {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    font-size: 0.65rem;
+    line-height: 1;
+    padding: 5px 7px;
+    box-shadow: 0 0 0 2px #fff;
 }
 
-.btn-logout:hover {
-    background: rgba(17, 24, 39, 0.06);
-    border-color: #dc3545; /* rosso Bootstrap danger */
-    color: #dc3545;
-}
-
-.nav-side {
-    flex: 1;
-    min-width: 0;
-}
-
-
-/* =========================
-   HERO FIXED
-   ========================= */
+/* =========================================================
+   04 · HERO
+   ========================================================= */
 .app-hero-fixed {
     position: relative;
 
@@ -246,24 +250,25 @@ h1, h2, h3, .app-title, .logo {
     z-index: 1;
 }
 
-/* Animazione sx */
+/* Animazioni */
 @keyframes slideFadeInLeft {
     0% {
         opacity: 0;
         transform: translateX(-50px);
     }
+
     100% {
         opacity: 1;
         transform: translateX(0);
     }
 }
 
-/* Animazione dx */
 @keyframes slideFadeInRight {
     0% {
         opacity: 0;
         transform: translateX(50px);
     }
+
     100% {
         opacity: 1;
         transform: translateX(0);
@@ -271,15 +276,26 @@ h1, h2, h3, .app-title, .logo {
 }
 
 /* Testo a sinistra */
-.app-hero-content .col-lg-7 > * {
+.app-hero-content .col-lg-7>* {
     opacity: 0;
     animation: slideFadeInLeft 1s ease-out forwards;
 }
 
-.app-hero-content .col-lg-7 h1 { animation-delay: 0.3s; }
-.app-hero-content .col-lg-7 p { animation-delay: 0.6s; }
-.app-hero-content .col-lg-7 .btn { animation-delay: 0.9s; }
-.app-hero-content .col-lg-7 .d-flex.text-white-50 { animation-delay: 1.2s; }
+.app-hero-content .col-lg-7 h1 {
+    animation-delay: 0.3s;
+}
+
+.app-hero-content .col-lg-7 p {
+    animation-delay: 0.6s;
+}
+
+.app-hero-content .col-lg-7 .btn {
+    animation-delay: 0.9s;
+}
+
+.app-hero-content .col-lg-7 .d-flex.text-white-50 {
+    animation-delay: 1.2s;
+}
 
 /* Card a destra */
 .app-hero-content .col-lg-5 {
@@ -288,9 +304,7 @@ h1, h2, h3, .app-title, .logo {
     animation-delay: 0.6s;
 }
 
-
-
-/* Etichetta sopra al titolo (kicker) */
+/* Kicker */
 .app-kicker {
     display: inline-block;
     padding: 8px 12px;
@@ -302,7 +316,7 @@ h1, h2, h3, .app-title, .logo {
     margin-bottom: 14px;
 }
 
-/* Card in vetro dentro la hero */
+/* Glass card */
 .app-glass-card {
     border-radius: 22px;
     background: rgba(255, 255, 255, 0.10);
@@ -340,17 +354,10 @@ h1, h2, h3, .app-title, .logo {
     border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* Su tablet/mobile l'effetto fixed spesso glitcha */
-@media (max-width: 1024px) {
-    .app-hero-fixed {
-        background-attachment: scroll;
-        background-position: center top;
-    }
-}
 
-/* =========================
-   CONTENUTO SOPRA HERO
-   ========================= */
+/* =========================================================
+   05 · CONTENUTO SOPRA HERO
+   ========================================================= */
 .app-content-over-hero {
     position: relative;
     z-index: 2;
@@ -363,14 +370,23 @@ h1, h2, h3, .app-title, .logo {
     border-top-right-radius: 28px;
 }
 
-/* =========================
-   CARDS / UI
-   ========================= */
+/* =========================================================
+   06 · CARDS
+   ========================================================= */
 .app-card {
     background: var(--app-surface);
     border: 1px solid var(--app-border);
     border-radius: var(--app-radius);
     box-shadow: var(--app-shadow);
+}
+
+/* zoom sulle card */
+.card-zoom {
+    transition: transform 0.3s ease;
+}
+
+.card-zoom:hover {
+    transform: scale(1.035);
 }
 
 .app-step-icon {
@@ -459,18 +475,22 @@ h1, h2, h3, .app-title, .logo {
     color: var(--app-primary);
 }
 
-/* =========================
-   FOOTER
-   ========================= */
+/* =========================================================
+   07 · FOOTER
+   ========================================================= */
 .app-footer {
     background: #ffffff;
     border-top: 1px solid var(--app-border);
 }
 
+/* Logo footer: dimensioni fisse */
 .app-footer-logo {
     width: 80px;
     height: 80px;
+    max-width: 80px;
+    max-height: 80px;
     object-fit: contain;
+    flex-shrink: 0;
 }
 
 .app-footer-link {
@@ -485,9 +505,9 @@ h1, h2, h3, .app-title, .logo {
     text-underline-offset: 3px;
 }
 
-/* =========================
-   TICKER / NASTRO
-   ========================= */
+/* =========================================================
+   08 · TICKER / NASTRO
+   ========================================================= */
 .app-ticker {
     margin-top: 10px;
     margin-bottom: 22px;
@@ -505,7 +525,6 @@ h1, h2, h3, .app-title, .logo {
     padding: 10px 0;
 }
 
-
 /* La riga unica che scorre */
 .app-ticker-row {
     display: flex;
@@ -515,7 +534,7 @@ h1, h2, h3, .app-title, .logo {
     animation: app-ticker-scroll 26s linear infinite;
 }
 
-/* Track duplicati (non vanno a capo) */
+/* Track duplicati */
 .app-ticker-track {
     display: inline-flex;
     align-items: center;
@@ -555,17 +574,65 @@ h1, h2, h3, .app-title, .logo {
     }
 }
 
-/* =========================
-    PAGINATORE
-       ========================= */
+/* =========================================================
+   09 · VARIE
+   ========================================================= */
 .pagination {
     margin-left: 20px !important;
-
 }
 
 .img-index {
-    width:150px;
-    height:100px;
-    object-fit:cover;
+    width: 150px;
+    height: 100px;
+    object-fit: cover;
 }
 
+/* =========================
+  10 · TABELLA REVISORI
+   ========================= */
+
+/* stessa griglia per entrambe le tabelle */
+.app-revisor-table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+.app-revisor-table .app-col {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+/* larghezze colonne */
+.app-revisor-table .app-col-category {
+    width: 170px;
+}
+
+.app-revisor-table .app-col-title {
+    width: 220px;
+}
+
+.app-revisor-table .app-col-desc {
+    width: auto;
+}
+
+.app-revisor-table .app-col-price {
+    width: 120px;
+}
+
+.app-revisor-table .app-col-action {
+    width: 160px;
+    white-space: nowrap;
+}
+
+.app-revisor-table .app-col-price,
+.app-revisor-table .app-col-action {
+    white-space: nowrap;
+}
+
+/* bottone azione: stessa dimensione */
+.app-revisor-table .app-action-btn {
+    min-width: 120px;
+    text-align: center;
+}

@@ -74,21 +74,39 @@
                         {{-- Bottoni Revisore --}}
                         @auth
                             @if (auth()->user()->is_revisor && $article->is_accepted === null)
-                                <form action="{{ route('reject', $article) }}" method="POST">
-                                    @csrf
-                                    @method('PATCH')
-                                    <button class="btn btn-danger px-5">Rifiuta</button>
-                                </form>
-                                <form action="{{ route('accept', $article) }}" method="POST">
-                                    @csrf
-                                    @method('PATCH')
-                                    <button class="btn btn-success px-5">Accetta</button>
-                                </form>
-                                @foreach ($tags as $tag)
-                                    <input type="checkbox" name="tag[]" id="tag{{ $tag->id }}"
-                                        value="{{ $tag->id }}">
-                                    <label for="tag{{ $tag->id }}" class="fs-4">{{ $tag->message }}</label>
-                                @endforeach
+                                <div class="d-flex flex-column gap-4 p-4 pt-2">
+
+                                    {{-- Bottoni Revisore --}}
+
+                                    {{-- Livello 1: Bottoni --}}
+                                    <div class="d-flex justify-content-around gap-3 flex-wrap">
+                                        <form action="{{ route('reject', $article) }}" method="POST" class="m-0">
+                                            @csrf
+                                            @method('PATCH')
+                                            <button class="btn btn-danger px-5">Rifiuta</button>
+                                        </form>
+
+                                        <form action="{{ route('accept', $article) }}" method="POST" class="m-0">
+                                            @csrf
+                                            @method('PATCH')
+                                            <button class="btn btn-success px-5">Accetta</button>
+                                        </form>
+                                    </div>
+
+                                    {{-- Livello 2: Tag --}}
+                                    <div class="d-flex flex-wrap justify-content-center gap-4">
+                                        @foreach ($tags as $tag)
+                                            <div class="form-check mx-3">
+                                                <input type="checkbox" class="form-check-input" name="tag[]"
+                                                    id="tag{{ $tag->id }}" value="{{ $tag->id }}">
+                                                <label for="tag{{ $tag->id }}" class="form-check-label fs-4">
+                                                    {{ $tag->message }}
+                                                </label>
+                                            </div>
+                                        @endforeach
+                                    </div>
+
+                                </div>
                             @endif
                         @endauth
 
