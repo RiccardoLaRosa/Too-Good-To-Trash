@@ -48,15 +48,15 @@
 
             {{-- Form Iscrizione Pagina --}}
 
-            
+
 
                 <div class="col-lg-3">
                     <h4 class="fw-semibold mb-2">Diventa Revisore </h4>
                     <p class="text-secondary small mb-2">
                         Inserisci la tua mail per diventare revisore!
                     </p>
-                    <form action="{{ route('contact.revisor') }}" class="d-flex flex-column gap-2" method="POST">
-                        @csrf
+                    <form action="{{ route('contact.revisor') }}" class="d-flex flex-column gap-2" method="GET">
+                        {{-- @csrf --}}
 
                         <div class="input-group">
                             <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>

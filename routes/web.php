@@ -18,7 +18,7 @@ Route::patch('/accept/{article}', [RevisorController::class,'accept'])->name('ac
 Route::patch('/reject/{article}', [RevisorController::class,'reject'])->name('reject')->middleware(['isRevisor']);
 
 
-Route::post('/contact/revisor', [RevisorController::class,'becomeRevisor'])->name('contact.revisor')->middleware('auth');
+Route::get('/contact/revisor', [RevisorController::class,'becomeRevisor'])->name('contact.revisor')->middleware('auth');
 
 
 //Rotta per la ricerca full text degli articoli

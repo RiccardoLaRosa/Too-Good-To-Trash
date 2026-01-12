@@ -14,13 +14,14 @@ class BecomeRevisor extends Mailable
 {
     use Queueable, SerializesModels;
 
+    public $user;
 
     /**
      * Create a new message instance.
      */
-    public function __construct(public $name, public $email)
+    public function __construct(User $user)
     {
-
+        $this->user = $user;
     }
 
     /**
@@ -29,7 +30,7 @@ class BecomeRevisor extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Ciao!'.$this->name.'vuole diventare revisore!',
+            subject: 'Ciao!'.$this->user->name.'vuole diventare revisore!',
         );
     }
 

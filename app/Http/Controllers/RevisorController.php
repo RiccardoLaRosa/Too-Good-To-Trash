@@ -32,19 +32,18 @@ class RevisorController extends Controller
 
     }
 
-    public function becomeRevisor (Request $request ) {
+    public function becomeRevisor () {
 
-        $request->validate(['name'=>'required','email'=>'required']);
+        // $request->validate(['name'=>'required','email'=>'required']);
 
         Mail::to('admin@tg2t.it')->send(new BecomeRevisor(
-            $request->name,
-            $request->email
+            Auth::user()
         ));
 
         return redirect()->back()->with('bomba', 'Bomba! Hai richiesto di diventare Revisore... Le faremo sapere! ');
     }
 
-    
+
     /* Rendere un Utente Revisore */
     public function makeRevisor(User $user) {
         Artisan::call('app:make-user-revisor', ['email' => $user->email]);
