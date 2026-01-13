@@ -1,8 +1,9 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PublicController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\RevisorController;
-use Illuminate\Support\Facades\Route;
 
 Route::get('/', [ArticleController::class, 'welcome'])->name('welcome');
 Route::get('/category/{category}', [ArticleController::class, 'byCategory'])->name('byCategory');
