@@ -76,10 +76,10 @@ class ArticleController extends Controller
 
         $query = $request->input('query');
 
-        $articles = Article::search($query)->where('is_accepted', true)->paginate (10);
-        $num_searched = $articles->total();
+        $articles = Article::search($query)->where('is_accepted', true)->get();
+        
 
-        return view('article.searched', compact ('articles', 'query','num_searched') );
+        return view('article.searched', ['articles'=>$articles, 'query'=>$query] );
 
     }
 }

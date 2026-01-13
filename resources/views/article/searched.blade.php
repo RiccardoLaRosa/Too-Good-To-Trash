@@ -2,7 +2,7 @@
 
     <div class= "container">
 
-        <h1 class="my-4" > Risultati della ricerca " {{$query}} " : {{$num_searched}}</h1>
+        <h1 class="my-4" > Risultati della ricerca " {{$query}} " </h1>
 
          @forelse ($articles as $article)
                    <div class="list-group-item list-group-item-dark mb-3 rounded d-flex align-items-center justify-content-between card-zoom">
@@ -50,15 +50,5 @@
                     <h2>Articolo non trovato</h2>
 
                 @endforelse
-
-
-
-
-    </div>
-
-
-
-
-
-
-</x-layouts.layout>
+            </div>
+        </x-layouts.layout>

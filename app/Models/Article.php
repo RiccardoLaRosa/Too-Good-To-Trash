@@ -54,7 +54,7 @@ class Article extends Model
             'title' => $this->title,
             'description' => $this->description,
             'category' => $this->category,
-            'is_accepted' => $this->is_accepted,
+            /* 'is_accepted' => $this->is_accepted, */
         ];
     }
 }

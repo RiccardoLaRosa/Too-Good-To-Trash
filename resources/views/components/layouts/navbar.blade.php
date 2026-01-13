@@ -89,7 +89,7 @@
 
                 <form class=" d-lg-block " role="search" action="{{ route('article.searched') }}" method="GET">
 
-                    <input class="d-none" type="search" name="query" value="" placeholder="Cerca annunci">
+                    <input class="" type="search" name="query" value="" placeholder="Cerca annunci">
                     <button class="btn app-lang-btn" type="submit">
                         <i class="bi bi-search"></i>
                     </button>
