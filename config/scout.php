@@ -220,7 +220,7 @@ return [
             'no_limit' => true
         ],
         'asYouType' => true,
-        'minWordLenght' => 1,
+        'minWordLength' => 1,
         'searchBoolean' => env('TNTSEARCH_BOOLEAN', false),
         'maxDocs' => env('TNTSEARCH_MAX_DOCS', 500),
     ],

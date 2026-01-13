@@ -41,7 +41,7 @@
                 {{-- auth  --}}
 
                 @guest
-                    <a class="btn btn-outline-primary app-pill btn-sm fs-5 px-3" href="{{ route('login') }}">Accedi</a>
+                    <a class="btn btn-outline-primary app-pill btn-sm fs-5 px-3" href="{{ route('login') }}">{{ __('ui.Login' )}}</a>
                     <a class="btn btn-primary app-pill btn-sm fs-5 px-3" href="{{ route('register') }}">Registrati</a>
                 @endguest
 
@@ -73,21 +73,21 @@
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end">
                         <li>
-                            <a class="dropdown-item d-flex align-items-center gap-2" href="#">
+                            <div class="dropdown-item d-flex align-items-center gap-2">
                                 <x-translate.locale lang="it" /> Italiano
-                            </a>
+                            </div>
                         </li>
                         <li>
 
-                            <a class="dropdown-item d-flex align-items-center gap-2" href="#">
+                            <div class="dropdown-item d-flex align-items-center gap-2">
                                 <x-translate.locale lang="en" /> English
-                            </a>
+                            </div>
                         </li>
                         <li>
 
-                            <a class="dropdown-item d-flex align-items-center gap-2" href="#">
+                            <div class="dropdown-item d-flex align-items-center gap-2">
                                 <x-translate.locale lang="fr" /> French
-                            </a>
+                            </div>
                         </li>
                     </ul>
                 </div>
