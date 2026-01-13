@@ -207,6 +207,9 @@ return [
         'import_action' => env('TYPESENSE_IMPORT_ACTION', 'upsert'),
     ],
 
+    // Se modifichi questo modello lancia
+    // php artisan scout:flush "Article"
+    // php artisan scout:import "Article"
     'tntsearch' => [
         'storage' => storage_path(), //place where the index files will be stored
         'fuzziness' => env('TNTSEARCH_FUZZINESS', true),
@@ -216,7 +219,8 @@ return [
             'distance' => 2,
             'no_limit' => true
         ],
-        'asYouType' => false,
+        'asYouType' => true,
+        'minWordLenght' => 1,
         'searchBoolean' => env('TNTSEARCH_BOOLEAN', false),
         'maxDocs' => env('TNTSEARCH_MAX_DOCS', 500),
     ],

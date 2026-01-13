@@ -1,3 +1,4 @@
+<x-layouts.search/>
 <nav class="navbar navbar-expand-lg app-navbar sticky-top py-0">
     <div class="container d-flex align-items-center justify-content-between">
 
@@ -73,12 +74,19 @@
                     <ul class="dropdown-menu dropdown-menu-end">
                         <li>
                             <a class="dropdown-item d-flex align-items-center gap-2" href="#">
-                                Italiano
+                                <x-translate.locale lang="it" /> Italiano
                             </a>
                         </li>
                         <li>
+
                             <a class="dropdown-item d-flex align-items-center gap-2" href="#">
-                                English
+                                <x-translate.locale lang="en" /> English
+                            </a>
+                        </li>
+                        <li>
+
+                            <a class="dropdown-item d-flex align-items-center gap-2" href="#">
+                                <x-translate.locale lang="fr" /> French
                             </a>
                         </li>
                     </ul>
@@ -86,14 +94,8 @@
 
 
                 {{-- ricerca --}}
+                    <a href="#search"><button class="btn app-lang-btn" type="submit"><i class="bi bi-search"></i></button></a>
 
-                <form class=" d-lg-block " role="search" action="{{ route('article.searched') }}" method="GET">
-
-                    <input class="" type="search" name="query" value="" placeholder="Cerca annunci">
-                    <button class="btn app-lang-btn" type="submit">
-                        <i class="bi bi-search"></i>
-                    </button>
-                </form>
 
                 {{-- si può fare un collapse orizzontale per la ricerca oppure un  modal  --}}
 

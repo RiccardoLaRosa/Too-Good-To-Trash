@@ -26,3 +26,6 @@ Route::get('/search/article', [ArticleController::class,'searchArticles'])->name
 
 //Rotta per Comando automatizzato is_revisor
 Route::get('/make/revisor/{user}', [RevisorController::class,'makeRevisor'])->name('make.revisor');
+
+//Rotta per cambio della lingua
+Route::post('/lingua/{lang}', [PublicController::class, 'setLanguage'])->name('setLocale');
