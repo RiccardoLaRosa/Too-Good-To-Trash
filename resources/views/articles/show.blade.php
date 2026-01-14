@@ -1,9 +1,9 @@
 <x-layouts.layout>
-    <div class="container py-4">
+    <div class="container py-5">
         <div class="row justify-content-center">
-            <div class="col-12 col-lg-8">
+            <div class="col-lg-8 col-md-12">
 
-                <div class="app-card overflow-hidden">
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
 
                     {{-- Carosello Immagini --}}
                     <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
@@ -45,8 +45,8 @@
                         </button>
                     </div>
 
-                    {{-- Contenuto --}}
-                    <div class="p-4 p-lg-5">
+                    <!-- Contenuto -->
+                    <div class="card-body p-4">
 
                         <div class="d-flex align-items-start justify-content-between gap-3 mb-2">
                             <h1 class="h4 fw-bold mb-0">{{ $article->title }}</h1>
@@ -66,56 +66,50 @@
                                 Torna alla lista
                             </a>
                         </div>
-
-                    </div>
-
-                    <div class = "d-flex justify-content-around m-4 ">
-
-                        {{-- Bottoni Revisore --}}
                         @auth
                             @if (auth()->user()->is_revisor && $article->is_accepted === null)
-                                <div class="d-flex flex-column gap-4 p-4 pt-2">
 
-                                    {{-- Bottoni Revisore --}}
+                                <!-- TAG -->
+                                <div class="mb-4 mt-3">
+                                    <div class="btn-group flex-wrap gap-2 justify-content-center w-100" role="group">
 
-                                    {{-- Livello 1: Bottoni --}}
-                                    <div class="d-flex justify-content-around gap-3 flex-wrap">
-                                        <form action="{{ route('reject', $article) }}" method="POST" class="m-0">
-                                            @csrf
-                                            @method('PATCH')
-                                            <button class="btn btn-danger px-5">Rifiuta</button>
-                                        </form>
-
-                                        <form action="{{ route('accept', $article) }}" method="POST" class="m-0">
-                                            @csrf
-                                            @method('PATCH')
-                                            <button class="btn btn-success px-5">Accetta</button>
-                                        </form>
-                                    </div>
-
-                                    {{-- Livello 2: Tag --}}
-                                    <div class="d-flex flex-wrap justify-content-center gap-4">
                                         @foreach ($tags as $tag)
-                                            <div class="form-check mx-3">
-                                                <input type="checkbox" class="form-check-input" name="tag[]"
-                                                    id="tag{{ $tag->id }}" value="{{ $tag->id }}">
-                                                <label for="tag{{ $tag->id }}" class="form-check-label fs-4">
-                                                    {{ $tag->message }}
-                                                </label>
-                                            </div>
+                                            <input type="checkbox" class="btn-check" id="tag{{ $tag->id }}"
+                                                value="{{ $tag->id }}" name="tag[]">
+                                            <label class="btn btn-sm btn-outline-primary rounded-pill px-3 py-2 text-center"
+                                                for="tag{{ $tag->id }}">
+                                                <i class="bi bi-stars me-1"></i>
+                                                {{ $tag->message }}
+                                            </label>
                                         @endforeach
                                     </div>
-
                                 </div>
+
+                                <!-- Pulsanti Accetta/Rifiuta -->
+
+                                <div class="d-flex gap-3 justify-content-center mt-3">
+                                    <form action="{{ route('accept', $article) }}" method="POST" class="m-0">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button class="btn btn-success w-100 px-6">
+                                            <i class="bi bi-check-lg me-1"></i> Accetta
+                                        </button>
+                                    </form>
+
+                                    <form action="{{ route('reject', $article) }}" method="POST" class="m-0">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button class="btn btn-outline-danger w-100 px-6">
+                                            <i class="bi bi-x-lg me-1"></i> Rifiuta
+                                        </button>
+                                    </form>
+                                </div>
+                                
                             @endif
                         @endauth
-
                     </div>
-
                 </div>
-
             </div>
         </div>
-
     </div>
 </x-layouts.layout>
