@@ -67,11 +67,14 @@
                             </a>
                         </div>
                         @auth
-                            @if (auth()->user()->is_revisor && $article->is_accepted === null)
+                        @if (auth()->user()->is_revisor && $article->is_accepted === null)
 
-                                <!-- TAG -->
-                                <div class="mb-4 mt-3">
-                                    <div class="btn-group flex-wrap gap-2 justify-content-center w-100" role="group">
+                        <!-- TAG -->
+                        <form action="{{ route('accept', $article) }}" method="POST" class="m-0">
+                            @csrf
+                            @method('PATCH')
+                        <div class="mb-4 mt-3">
+                            <div class="btn-group flex-wrap gap-2 justify-content-center w-100" role="group">
 
                                         @foreach ($tags as $tag)
                                             <input type="checkbox" class="btn-check" id="tag{{ $tag->id }}"
@@ -88,9 +91,6 @@
                                 <!-- Pulsanti Accetta/Rifiuta -->
 
                                 <div class="d-flex gap-3 justify-content-center mt-3">
-                                    <form action="{{ route('accept', $article) }}" method="POST" class="m-0">
-                                        @csrf
-                                        @method('PATCH')
                                         <button class="btn btn-success w-100 px-6">
                                             <i class="bi bi-check-lg me-1"></i> Accetta
                                         </button>
@@ -104,7 +104,7 @@
                                         </button>
                                     </form>
                                 </div>
-                                
+
                             @endif
                         @endauth
                     </div>

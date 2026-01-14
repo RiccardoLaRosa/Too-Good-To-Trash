@@ -661,3 +661,14 @@ h3,
     padding-left: 100px;
     padding-right: 100px;
 }
+
+
+/* immagine croppata */
+
+.img-preview{
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 120px;
+    width: 120px;
+}

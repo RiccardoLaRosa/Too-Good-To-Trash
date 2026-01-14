@@ -19,9 +19,15 @@ class RevisorController extends Controller
         return view('revisor.index', compact('article_to_check', 'article_accepted'));
     }
 
-    public function accept (Article $article) {
+    public function accept (Request $request, Article $article) {
 
         $article->setAccepted(true);
+        // dd($request->tag);
+        if($request->tag){
+            $article->tags()->attach($request->tag);
+            $article->save();
+
+        };
         return redirect()->route('revisor.index')->with('success',"Hai accettato l'articolo $article->title");
 
     }

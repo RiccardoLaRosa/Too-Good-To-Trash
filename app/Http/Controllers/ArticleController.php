@@ -49,7 +49,7 @@ class ArticleController extends Controller
         return view('articles.show', compact('article', 'tags'));
     }
 
- 
+
     public function edit(Article $article)
     {
         //
@@ -77,9 +77,9 @@ class ArticleController extends Controller
         $query = $request->input('query');
 
         $articles = Article::search($query)->where('is_accepted', true)->get();
-        
 
-        return view('article.searched', ['articles'=>$articles, 'query'=>$query] );
+
+        return view('article.searched', ['articles'=>$articles, 'query'=>$query]);
 
     }
 }

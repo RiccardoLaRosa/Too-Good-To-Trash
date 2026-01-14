@@ -2,8 +2,11 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Image;
 use Laravel\Scout\Searchable;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Livewire\Features\SupportConsoleCommands\Commands\Upgrade\ReplaceTemporaryUploadedFileNamespace;
 
 // Se modifichi questo modello lancia
 // php artisan scout:flush "Article"
@@ -14,6 +17,8 @@ class Article extends Model
     use Searchable;  // Abilita Laravel Scout per la ricerca full-text
 
     protected $fillable = ['title', 'description', 'price', 'image', 'user_id', 'category_id', 'is_accepted']; //Campi assegnabili
+
+    public $asYouType = true;
 
     /* Relazione: un articolo appartiene a una categoria */
     public function category()
@@ -29,6 +34,11 @@ class Article extends Model
     /* Relazione: un articolo appartiene a un tag */
     public function tags() {
         return $this->belongsToMany(Tag::class);
+    }
+
+    // Relazione: un articolo ha più immagini
+    public function images() : HasMany{
+        return $this->hasMany(Image::class);
     }
 
     /* Imposta lo stato di accettazione dell’articolo */
@@ -47,7 +57,7 @@ class Article extends Model
     }
 
     /* Definisce quali campi dell’articolo vengono indicizzati dal motore di ricerca. */
-    public function toSearchableArray()
+    public function toSearchableArray() : array
     {
         return [
             'id' => $this->id,
