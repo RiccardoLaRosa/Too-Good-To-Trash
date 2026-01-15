@@ -44,7 +44,6 @@ class CreateArticleForm extends Component
         $this->title='';
         $this->description='';
         $this->price='';
-        $this->categories=[];
         $this->images=[];
         $this->temporary_images='';
     }
