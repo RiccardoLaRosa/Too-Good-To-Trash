@@ -96,11 +96,6 @@
                 {{-- ricerca --}}
                     <a href="#search"><button class="btn app-lang-btn" type="submit"><i class="bi bi-search"></i></button></a>
 
-
-                {{-- si può fare un collapse orizzontale per la ricerca oppure un  modal  --}}
-
-
-
             </div>
 
         </div>
