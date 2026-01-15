@@ -1,18 +1,28 @@
 <x-layouts.layout>
     <div class="py-5 container">
         <div class="ms-6 me-6">
-            
+
             <!-- Titolo della sezione -->
             <h1 class="mb-4">Articoli della categoria: {{ $category->title }}</h1>
 
             <div class="list-group">
                 @foreach ($articles as $article)
-
-                    <div class="list-group-item list-group-item-dark mb-3 rounded d-flex align-items-center justify-content-between card-zoom">
+                    <div
+                        class="list-group-item list-group-item-dark mb-3 rounded d-flex align-items-center justify-content-between card-zoom">
 
                         <!-- Immagine -->
-                        <img src="https://picsum.photos/900/700?random=11" alt="{{ $article->title }}"
-                            class="img-fluid rounded me-3 img-index">
+                        @if ($article->images->count())
+                            @foreach ($article->images as $key => $image)
+                                @if ($loop->first)
+                                    {{-- TRUFFA --}}
+                                    <img src="{{ Storage::url($image->path) }}" alt="{{ $article->title }}"
+                                        class="img-fluid rounded me-3 img-index">
+                                @else
+                                    <img src="{{ Storage::url($image->path) }}" alt="{{ $article->title }}"
+                                        class="img-fluid rounded me-3 img-index d-none">
+                                @endif
+                            @endforeach
+                        @endif
 
                         <!-- Testo -->
                         <div class="flex-grow-1 me-3">
@@ -40,15 +50,16 @@
                             </div>
 
                             {{-- Descizione --}}
-                            <p class="text-secondary mb-0 small text-black fs-6">{{ Str::limit($article->description, 300) }}</p>
+                            <p class="text-secondary mb-0 small text-black fs-6">
+                                {{ Str::limit($article->description, 300) }}</p>
 
                         </div>
 
                         <!-- Pulsante -->
-                        <a href="{{ route('articles.show', $article) }}" class="btn btn-primary btn-sm pe-4 ps-4 py-2 fs-5 fw-semibold">Leggi</a>
+                        <a href="{{ route('articles.show', $article) }}"
+                            class="btn btn-primary btn-sm pe-4 ps-4 py-2 fs-5 fw-semibold">Leggi</a>
 
                     </div>
-
                 @endforeach
             </div>
         </div>

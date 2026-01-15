@@ -27,6 +27,7 @@ class CreateArticleForm extends Component
     #[Validate(rule:'numeric', message:'Il prezzo deve essere numerico!')]
     public $price;
 
+    public $article;
     public $category_id;
 
     public $categories=[];
@@ -39,12 +40,21 @@ class CreateArticleForm extends Component
         $this->categories = Category::all();
     }
 
+       protected function cleanForm() {
+        $this->title='';
+        $this->description='';
+        $this->price='';
+        $this->categories=[];
+        $this->images=[];
+        $this->temporary_images='';
+    }
+
     public function create() {
         $this->validate();
 
 
 
-        $article = Article::create([
+        $this->article = Article::create([
                 'title'=> $this->title,
                 'description'=>$this->description,
                 'price'=>$this->price,
@@ -54,14 +64,15 @@ class CreateArticleForm extends Component
 
             if(count($this->images) > 0){
                 foreach($this->images as $image){
-                    Image::create(['path' => $image->store('images', 'public')]);
+                    $this->article->images()->create(['path' => $image->store('images', 'public')]);
                 }
             }
-
-        session()->flash('success','Annuncio creato correttamente');
-        $this->reset('title','description','price','images');
+            $this->cleanForm();
+            session()->flash('success','Annuncio creato correttamente');
 
     }
+
+ 
 
 
     public function updatedTemporaryImages(){

@@ -10,8 +10,8 @@
             <div class="position-relative flex-grow-1">
                 <input
                     class="form-control search-input rounded-5"
-                    type="search"
-                    name="query"
+                    type="text"
+                    name="search"
                     placeholder="Cerca tra gli annunci">
 
                 {{-- lente --}}

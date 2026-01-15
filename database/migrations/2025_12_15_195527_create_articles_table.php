@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('title', 50);
             $table->string('description',200);
             $table->integer('price');
-            $table->string('image')->nullable();
+            /* $table->string('image')->nullable(); */
             $table->unsignedBigInteger('category_id')->nullable();
             $table->foreign('category_id')->references('id')->on('categories');
             $table->unsignedBigInteger('user_id')->nullable();

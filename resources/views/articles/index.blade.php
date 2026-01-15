@@ -12,58 +12,69 @@
                 + Nuovo annuncio
             </a>
         </div>
-        {{-- Tabella --}}
-        <div class="app-card p-3 p-lg-4 overflow-hidden">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
-                        <tr>
-                            <th scope="col">Categoria</th>
-                            <th scope="col">Articolo</th>
-                            <th scope="col">Descrizione</th>
-                            <th scope="col" class="text-end">Prezzo</th>
-                            <th scope="col" class="text-end"></th>
-                        </tr>
-                    </thead>
 
-                    <tbody>
-                        @foreach ($articles as $article)
-                            <tr>
-                                {{-- Categoria --}}
-                                <td>
-                                    <span class="app-chip">
-                                        {{ $article->category->title }}
-                                    </span>
-                                </td>
 
-                                {{-- Titolo --}}
-                                <td class="fw-semibold">
-                                    {{ $article->title }}
-                                </td>
 
-                                {{-- Descrizione --}}
-                                <td class="text-secondary small" style="max-width: 420px;">
-                                    {{ $article->description }}
-                                </td>
+            <div class="list-group">
+                @foreach ($articles as $article)
+                    <div
+                        class="list-group-item list-group-item-dark mb-3 rounded d-flex align-items-center justify-content-between card-zoom">
 
-                                {{-- Prezzo --}}
-                                <td class="fw-bold text-nowrap text-end">
-                                    {{ $article->price }} €
-                                </td>
+                        <!-- Immagine -->
+                        @if ($article->images->count())
+                            @foreach ($article->images as $key => $image)
+                                @if ($loop->first)
+                                    {{-- TRUFFA --}}
+                                    <img src="{{ Storage::url($image->path) }}" alt="{{ $article->title }}"
+                                        class="img-fluid rounded me-3 img-index">
+                                @else
+                                    <img src="{{ Storage::url($image->path) }}" alt="{{ $article->title }}"
+                                        class="img-fluid rounded me-3 img-index d-none">
+                                @endif
+                            @endforeach
+                        @endif
 
-                                {{-- Azione --}}
-                                <td class="text-end">
-                                    <a href="{{ route('articles.show', $article) }}"
-                                        class="btn btn-primary btn-sm app-pill">
-                                        dettaglio →
-                                    </a>
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                        <!-- Testo -->
+                        <div class="flex-grow-1 me-3">
+                            <div class="d-flex align-items-center mb-1">
+                                <h5 class="text-black fw-semibold mb-0 me-2 fs-4">{{ $article->title }}</h5>
+
+                                {{-- Badge --}}
+                                @foreach ($article->tags as $tag)
+                                    @if ($tag->id == 1)
+                                        <span class="badge bg-success me-2 fs-6">Novità</span>
+                                    @endif
+
+                                    @if ($tag->id == 2)
+                                        <span class="badge bg-warning me-2 fs-6">Popolare</span>
+                                    @endif
+
+                                    @if ($tag->id == 3)
+                                        <span class="badge bg-danger me-2 fs-6">Vetrina</span>
+                                    @endif
+                                @endforeach
+
+                                {{-- Badge Cat6egoria --}}
+                                <span class="badge bg-secondary me-2 fs-6">{{ $article->category->title }}</span>
+
+                            </div>
+
+                            {{-- Descizione --}}
+                            <p class="text-secondary mb-0 small text-black fs-6">
+                                {{ Str::limit($article->description, 300) }}</p>
+
+                        </div>
+
+                        <!-- Pulsante -->
+                        <a href="{{ route('articles.show', $article) }}"
+                            class="btn btn-primary btn-sm pe-4 ps-4 py-2 fs-5 fw-semibold">Leggi</a>
+
+                    </div>
+                @endforeach
             </div>
         </div>
+    </div>
+
 
         {{-- Paginatore --}}
         <div class="d-flex justify-content-center mt-4">

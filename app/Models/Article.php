@@ -16,7 +16,7 @@ class Article extends Model
 {
     use Searchable;  // Abilita Laravel Scout per la ricerca full-text
 
-    protected $fillable = ['title', 'description', 'price', 'image', 'user_id', 'category_id', 'is_accepted']; //Campi assegnabili
+    protected $fillable = ['title', 'description', 'price' /* 'image' */, 'user_id', 'category_id', 'is_accepted']; //Campi assegnabili
 
     public $asYouType = true;
 

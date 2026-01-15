@@ -2,9 +2,10 @@
 
     <div class= "container">
 
-        <h1 class="my-4" > Risultati della ricerca " {{$query}} " </h1>
+        <h1 class="my-4" > Risultati della ricerca " {{$search}} " </h1>
 
-         @forelse ($articles as $article)
+         @foreach ($articles as $article)
+            @if($article->is_accepted === 1)
                    <div class="list-group-item list-group-item-dark mb-3 rounded d-flex align-items-center justify-content-between card-zoom">
 
                         <!-- Immagine -->
@@ -45,10 +46,11 @@
                         <a href="{{ route('articles.show', $article) }}" class="btn btn-primary btn-sm pe-4 ps-4 py-2 fs-5 fw-semibold me-3">Leggi</a>
 
                     </div>
-                    @empty
+                    @else
 
-                    <h2>Articolo non trovato</h2>
+                    <h2>Nessun Articolo Trovato</h2>
 
-                @endforelse
+                    @endif
+                @endforeach
             </div>
         </x-layouts.layout>

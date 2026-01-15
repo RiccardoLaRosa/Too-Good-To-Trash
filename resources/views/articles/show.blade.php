@@ -6,39 +6,36 @@
                 <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
 
                     {{-- Carosello Immagini --}}
-                    <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
-
-                        <div class="carousel-indicators">
-                            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0"
-                                class="active" aria-current="true" aria-label="Slide 1"></button>
-                            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"
-                                aria-label="Slide 2"></button>
-                            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"
-                                aria-label="Slide 3"></button>
-                        </div>
+                    <div id="carouselExample" class="carousel slide">
 
                         <div class="carousel-inner">
-                            <div class="carousel-item active">
-                                <img src="https://picsum.photos/1200/800" class="d-block w-100 object-fit-cover"
-                                    style="height: 420px;" alt="...">
-                            </div>
-                            <div class="carousel-item">
-                                <img src="https://picsum.photos/1200/801" class="d-block w-100 object-fit-cover"
-                                    style="height: 420px;" alt="...">
-                            </div>
-                            <div class="carousel-item">
-                                <img src="https://picsum.photos/1200/809" class="d-block w-100 object-fit-cover"
-                                    style="height: 420px;" alt="...">
-                            </div>
+
+                            @if ($article->images->count())
+                                @foreach ($article->images as $key => $image)
+                                    @if ($loop->first) {{-- SIAMO STATI BRAVI --}}
+                                        <div class="carousel-item active">
+                                            <img src="{{ Storage::url($image->path) }}"
+                                                class="d-block w-100 object-fit-cover" style="height: 420px;"
+                                                alt="...">
+                                        </div>
+                                    @else
+                                        <div class="carousel-item">
+                                            <img src="{{ Storage::url($image->path) }}"
+                                                class="d-block w-100 object-fit-cover" style="height: 420px;"
+                                                alt="...">
+                                        </div>
+                                    @endif
+                                @endforeach
+                            @endif
+
                         </div>
 
-                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions"
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample"
                             data-bs-slide="prev">
                             <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                             <span class="visually-hidden">Previous</span>
                         </button>
-
-                        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions"
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselExample"
                             data-bs-slide="next">
                             <span class="carousel-control-next-icon" aria-hidden="true"></span>
                             <span class="visually-hidden">Next</span>
@@ -67,49 +64,48 @@
                             </a>
                         </div>
                         @auth
-                        @if (auth()->user()->is_revisor && $article->is_accepted === null)
+                            @if (auth()->user()->is_revisor && $article->is_accepted === null)
+                                <!-- TAG -->
+                                <form action="{{ route('accept', $article) }}" method="POST" class="m-0">
+                                    @csrf
+                                    @method('PATCH')
+                                    <div class="mb-4 mt-3">
+                                        <div class="btn-group flex-wrap gap-2 justify-content-center w-100" role="group">
 
-                        <!-- TAG -->
-                        <form action="{{ route('accept', $article) }}" method="POST" class="m-0">
-                            @csrf
-                            @method('PATCH')
-                        <div class="mb-4 mt-3">
-                            <div class="btn-group flex-wrap gap-2 justify-content-center w-100" role="group">
-
-                                        @foreach ($tags as $tag)
-                                            <input type="checkbox" class="btn-check" id="tag{{ $tag->id }}"
-                                                value="{{ $tag->id }}" name="tag[]">
-                                            <label class="btn btn-sm btn-outline-primary rounded-pill px-3 py-2 text-center"
-                                                for="tag{{ $tag->id }}">
-                                                <i class="bi bi-stars me-1"></i>
-                                                {{ $tag->message }}
-                                            </label>
-                                        @endforeach
+                                            @foreach ($tags as $tag)
+                                                <input type="checkbox" class="btn-check" id="tag{{ $tag->id }}"
+                                                    value="{{ $tag->id }}" name="tag[]">
+                                                <label
+                                                    class="btn btn-sm btn-outline-primary rounded-pill px-3 py-2 text-center"
+                                                    for="tag{{ $tag->id }}">
+                                                    <i class="bi bi-stars me-1"></i>
+                                                    {{ $tag->message }}
+                                                </label>
+                                            @endforeach
+                                        </div>
                                     </div>
-                                </div>
 
-                                <!-- Pulsanti Accetta/Rifiuta -->
+                                    <!-- Pulsanti Accetta/Rifiuta -->
 
-                                <div class="d-flex gap-3 justify-content-center mt-3">
-                                        <button class="btn btn-success w-100 px-6">
+                                    <div class="d-flex gap-3 justify-content-center mt-3">
+                                        <button class="btn btn-success px-5">
                                             <i class="bi bi-check-lg me-1"></i> Accetta
                                         </button>
-                                    </form>
+                                </form>
 
-                                    <form action="{{ route('reject', $article) }}" method="POST" class="m-0">
-                                        @csrf
-                                        @method('PATCH')
-                                        <button class="btn btn-outline-danger w-100 px-6">
-                                            <i class="bi bi-x-lg me-1"></i> Rifiuta
-                                        </button>
-                                    </form>
-                                </div>
-
-                            @endif
-                        @endauth
-                    </div>
+                                <form action="{{ route('reject', $article) }}" method="POST" class="m-0">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button class="btn btn-outline-danger px-5">
+                                        <i class="bi bi-x-lg me-1"></i> Rifiuta
+                                    </button>
+                                </form>
+                        </div>
+                        @endif
+                    @endauth
                 </div>
             </div>
         </div>
+    </div>
     </div>
 </x-layouts.layout>

@@ -72,7 +72,7 @@ class ArticleController extends Controller
     }
 
     /* Effettua una ricerca full-text sugli articoli utilizzando Laravel Scout + TNTSearch. */
-    public function searchArticles (Request $request){
+    /*  public function searchArticles (Request $request){
 
         $query = $request->input('query');
 
@@ -81,5 +81,15 @@ class ArticleController extends Controller
 
         return view('article.searched', ['articles'=>$articles, 'query'=>$query]);
 
+    } */
+
+    /* Ricerca Classica Full-Text */
+    public function searchArticles(Request $request)
+    {
+        $search = $request->input('search');
+        $articles = Article::where('title', 'LIKE', '%' . $request->search . '%')->orWhere('description', 'LIKE', '%' . $request->search . '%')->orWhereHas('category', function($query) use ($search){
+            $query->where('title', 'LIKE', "%". $search . "%");
+        })->get();
+        return view('article.searched', compact('articles', 'search'));
     }
 }
