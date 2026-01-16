@@ -5,7 +5,6 @@
         <h1 class="my-4"> Risultati della ricerca " {{ $search }} " </h1>
 
         @forelse ($articles as $article)
-            @if ($article->is_accepted === 1)
                 <div
                     class="list-group-item list-group-item-dark mb-3 rounded d-flex align-items-center justify-content-between card-zoom">
 
@@ -49,7 +48,6 @@
                         class="btn btn-primary btn-sm pe-4 ps-4 py-2 fs-5 fw-semibold me-3">Leggi</a>
 
                 </div>
-            @endif
         @empty
             <h2>Nessun Articolo Trovato</h2>
         @endforelse

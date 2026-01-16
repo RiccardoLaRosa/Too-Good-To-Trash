@@ -13,19 +13,20 @@ use App\Http\Requests\UpdateArticleRequest;
 class ArticleController extends Controller
 {
     /* Mostra la homepage con le ultime 6 notizie e tutte le categorie disponibili. */
-    public function welcome() {
-        $categories=Category::all();
-        $articles=Article::orderBy('created_at','desc')->take(6)->get();
-    return view('welcome', compact('articles','categories'));
+    public function welcome()
+    {
+        $categories = Category::all();
+        $articles = Article::orderBy('created_at', 'desc')->take(6)->get();
+        return view('welcome', compact('articles', 'categories'));
     }
 
     /* Mostra la lista di tutti gli articoli con paginazione (10 per pagina). */
     public function index()
     {
-        if(Auth::check() && Auth::user()->is_revisor) {
-            $articles=Article::orderBy('created_at','desc')->paginate(10);
+        if (Auth::check() && Auth::user()->is_revisor) {
+            $articles = Article::orderBy('created_at', 'desc')->paginate(10);
         } else
-            $articles=Article::orderBy('created_at','desc')->where('is_accepted', true)->paginate(10);
+            $articles = Article::orderBy('created_at', 'desc')->where('is_accepted', true)->paginate(10);
 
         return view('articles.index', compact('articles'));
     }
@@ -33,7 +34,7 @@ class ArticleController extends Controller
     /* Creazione Articolo */
     public function create()
     {
-        return view ('articles.create');
+        return view('articles.create');
     }
 
 
@@ -66,9 +67,10 @@ class ArticleController extends Controller
     }
 
     /* Mostra tutti gli articoli appartenenti a una specifica categoria. */
-    public function byCategory(Category $category) {
+    public function byCategory(Category $category)
+    {
         $articles = $category->articles;
-        return view('article.byCategory', compact('category','articles'));
+        return view('article.byCategory', compact('category', 'articles'));
     }
 
     /* Effettua una ricerca full-text sugli articoli utilizzando Laravel Scout + TNTSearch. */
@@ -87,9 +89,14 @@ class ArticleController extends Controller
     public function searchArticles(Request $request)
     {
         $search = $request->input('search');
-        $articles = Article::where('title', 'LIKE', '%' . $request->search . '%')->orWhere('description', 'LIKE', '%' . $request->search . '%')->orWhereHas('category', function($query) use ($search){
-            $query->where('title', 'LIKE', "%". $search . "%");
-        })->get();
+        // $articles = Article::where('title', 'LIKE', '%' . $request->search . '%')->orWhere('description', 'LIKE', '%' . $request->search . '%')->orWhereHas('category', function ($query) use ($search) {
+        //     $query->where('title', 'LIKE', "%" . $search . "%");
+        // })->get();
+
+
+        $articles = Article::where('is_accepted', true)->where(function ($q) use ($search){$q->where('title', 'LIKE', "%{$search}%")->orWhere('description', 'LIKE', "%{$search}%")->orWhereHas('category', function ($query) use ($search) {
+            $query->where('title', 'LIKE', "%" . $search . "%");
+        });})->get();
         return view('article.searched', compact('articles', 'search'));
     }
 }
