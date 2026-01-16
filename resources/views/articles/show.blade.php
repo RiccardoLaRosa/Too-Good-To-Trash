@@ -14,15 +14,15 @@
                                 @foreach ($article->images as $key => $image)
                                     @if ($loop->first) {{-- SIAMO STATI BRAVI --}}
                                         <div class="carousel-item active">
-                                            <img src="{{ Storage::url($image->path) }}"
-                                                class="d-block w-100 object-fit-cover" style="height: 420px;"
-                                                alt="...">
+                                            <img src="{{ $image->getUrl(400,400) }}"
+                                                class="d-block w-100 object-fit-cover"
+                                                alt="Immagin {{$key + 1}} dell'articolo {{$article->title}}">
                                         </div>
                                     @else
                                         <div class="carousel-item">
-                                            <img src="{{ Storage::url($image->path) }}"
-                                                class="d-block w-100 object-fit-cover" style="height: 420px;"
-                                                alt="...">
+                                            <img src="{{ $image->getUrl(400,400) }}"
+                                                class="d-block w-100 object-fit-cover"
+                                                alt="Immagin {{$key + 1}} dell'articolo {{$article->title}}">
                                         </div>
                                     @endif
                                 @endforeach
