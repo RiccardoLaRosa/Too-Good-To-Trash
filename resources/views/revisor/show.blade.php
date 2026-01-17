@@ -43,7 +43,7 @@
                         </button>
                     </div>
 
-                    <!-- Contenuto -->
+                    <!-- Bottoni superiori -->
                     <div class="card-body p-4">
 
                         <div class="d-flex align-items-start justify-content-between gap-3 mb-2">
@@ -55,7 +55,7 @@
                             {{ $article->description }}
                         </p>
 
-                        <div class="d-flex flex-wrap gap-2">
+                        <div class="d-flex flex-wrap gap-2 justify-content-between">
                             <a href="{{ route('byCategory', $article->category) }}" class="app-chip">
                                 {{ $article->category->title }}
                             </a>
@@ -64,60 +64,58 @@
                                 Torna alla lista
                             </a>
                         </div>
+
+
                         @auth
-                            @if (auth()->user()->is_revisor && $article->is_accepted === null)
-                                <!-- TAG -->
+
+                            <!-- TAG -->
+
+                                <div class="mb-4 mt-3">
+                                    <div class="btn-group flex-wrap gap-2 justify-content-center w-100" role="group">
+
+                                        @foreach ($tags as $tag)
+                                            <input type="checkbox" class="btn-check" id="tag{{ $tag->id }}"
+                                                value="{{ $tag->id }}" name="tag[]">
+                                            <label class="btn btn-sm btn-outline-primary rounded-pill px-3 py-2 text-center"
+                                                for="tag{{ $tag->id }}">
+                                                <i class="bi bi-stars me-1"></i>
+                                                {{ $tag->message }}
+                                            </label>
+                                        @endforeach
+                                    </div>
+                                </div>
+
+                            <!-- Pulsanti Accetta/Rifiuta -->
+
+                            @if ($article->is_accepted === null)
+
+                            <div class="d-flex justify-content-center">
                                 <form action="{{ route('accept', $article) }}" method="POST" class="m-0">
                                     @csrf
                                     @method('PATCH')
-                                    <div class="mb-4 mt-3">
-                                        <div class="btn-group flex-wrap gap-2 justify-content-center w-100" role="group">
-
-                                            @foreach ($tags as $tag)
-                                                <input type="checkbox" class="btn-check" id="tag{{ $tag->id }}"
-                                                    value="{{ $tag->id }}" name="tag[]">
-                                                <label
-                                                    class="btn btn-sm btn-outline-primary rounded-pill px-3 py-2 text-center"
-                                                    for="tag{{ $tag->id }}">
-                                                    <i class="bi bi-stars me-1"></i>
-                                                    {{ $tag->message }}
-                                                </label>
-                                            @endforeach
-                                        </div>
-                                    </div>
-
+                                    <button class="btn btn-success px-5 m-3">
+                                        <i class="bi bi-check-lg me-1"></i> Accetta
+                                    </button>
                                 </form>
-                                <!-- Pulsanti Accetta/Rifiuta -->
-                                @dd($article->is_accepted)
-                                @if ($article->is_accepted == null)
-                                    {{-- <form action="{{ route('accept', $article) }}" method="POST" class="m-0">
-                                        @csrf
-                                        @method('PATCH')
 
-                                        <div class="d-flex gap-3 justify-content-center mt-3">
-                                            <button class="btn btn-success px-5">
-                                                <i class="bi bi-check-lg me-1"></i> Accetta
-                                            </button>
-                                        </div>
-                                    </form>
+                                <form action="{{ route('reject', $article) }}" method="POST" class="m-0">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button class="btn btn-outline-danger px-5 m-3">
+                                        <i class="bi bi-x-lg me-1"></i> Rifiuta
+                                    </button>
+                                </form>
+                            </div>
 
-                                    <form action="{{ route('reject', $article) }}" method="POST" class="m-0">
-                                        @csrf
-                                        @method('PATCH')
-                                        <button class="btn btn-outline-danger px-5">
-                                            <i class="bi bi-x-lg me-1"></i> Rifiuta
-                                        </button>
-                                    </form>
 
-                                @elseif ($article->is_accepted == true || $article->is_accepted == false) --}}
-                                    <form action="{{ route('restore', $article) }}" method="POST" class="m-0">
-                                        @csrf
-                                        @method('PATCH')
-                                        <button class="btn btn-outline-danger px-5">
-                                            <i class="bi bi-x-lg me-1"></i> Ripristina
-                                        </button>
-                                    </form>
-                                @endif
+                            @else
+                                <form action="{{ route('restore', $article) }}" method="POST" class="m-0 d-flex justify-content-center">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button class="btn btn-revisor app-pill text-white app-action-btn px-5">
+                                        <i class="bi bi bi-arrow-return-left me-1"></i> Ripristina
+                                    </button>
+                                </form>
                             @endif
                         @endauth
                     </div>

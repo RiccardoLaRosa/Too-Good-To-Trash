@@ -1,5 +1,5 @@
 @if (session('success'))
-    <div class="container col-8 mt-5">
+    <div class="container   my-3 col-8  ">
         <div
             class="alert alert-success d-flex align-items-center gap-3
                     rounded-3 shadow-sm border-0 mb-3">
@@ -10,10 +10,9 @@
 @endif
 
 @if (session('alert'))
-    <div class="container col-8 mt-5">
-        <div
-            class="alert alert-danger d-flex align-items-center gap-3
-                    rounded-3 shadow-sm border-0 mb-3">
+    <div class="container   my-3 col-8 ">
+        <div class="alert alert-danger d-flex align-items-center gap-3
+                     shadow-sm border-0 mb-3 rounded-3">
 
             <span>{{ session('alert') }}</span>
         </div>
@@ -21,7 +20,7 @@
 @endif
 
 @if (session('warning'))
-    <div class="container col-8 mt-5">
+    <div class="container   my-3 col-8  ">
         <div
             class="alert alert-warning d-flex align-items-center gap-3
                     rounded-3 shadow-sm border-0 mb-3">
@@ -32,7 +31,7 @@
 @endif
 
 @if (session('status'))
-    <div class="container col-8 mt-5">
+    <div class="container   my-3 col-8  ">
         <div
             class="alert alert bg-primary-subtle d-flex align-items-center gap-3
                     rounded-3 shadow-sm border-0 mb-3">

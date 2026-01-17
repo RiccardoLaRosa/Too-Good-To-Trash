@@ -55,7 +55,7 @@
                             {{ $article->description }}
                         </p>
 
-                        <div class="d-flex flex-wrap gap-2">
+                        <div class="d-flex justify-content-between gap-2">
                             <a href="{{ route('byCategory', $article->category) }}" class="app-chip">
                                 {{ $article->category->title }}
                             </a>
@@ -64,46 +64,25 @@
                                 Torna alla lista
                             </a>
                         </div>
-                        {{-- @auth
-                            @if (auth()->user()->is_revisor && $article->is_accepted === null)
-                                <!-- TAG -->
-                                <form action="{{ route('accept', $article) }}" method="POST" class="m-0">
-                                    @csrf
-                                    @method('PATCH')
-                                    <div class="mb-4 mt-3">
-                                        <div class="btn-group flex-wrap gap-2 justify-content-center w-100" role="group">
 
-                                            @foreach ($tags as $tag)
-                                                <input type="checkbox" class="btn-check" id="tag{{ $tag->id }}"
-                                                    value="{{ $tag->id }}" name="tag[]">
-                                                <label
-                                                    class="btn btn-sm btn-outline-primary rounded-pill px-3 py-2 text-center"
-                                                    for="tag{{ $tag->id }}">
-                                                    <i class="bi bi-stars me-1"></i>
-                                                    {{ $tag->message }}
-                                                </label>
-                                            @endforeach
-                                        </div>
-                                    </div>
 
-                                    <!-- Pulsanti Accetta/Rifiuta -->
+                        <!-- TAG -->
 
-                                    <div class="d-flex gap-3 justify-content-center mt-3">
-                                        <button class="btn btn-success px-5">
-                                            <i class="bi bi-check-lg me-1"></i> Accetta
-                                        </button>
-                                    </div>
-                                </form>
+                        <div class="mb-4 mt-3">
+                            <div class="btn-group flex-wrap gap-2 justify-content-center w-100 tag-labels"
+                                role="group">
 
-                                <form action="{{ route('reject', $article) }}" method="POST" class="m-0">
-                                    @csrf
-                                    @method('PATCH')
-                                    <button class="btn btn-outline-danger px-5">
-                                        <i class="bi bi-x-lg me-1"></i> Rifiuta
-                                    </button>
-                                </form>
-                            @endif
-                        @endauth --}}
+                                @foreach ($tags as $tag)
+                                    <label class="btn btn-sm btn-primary rounded-pill px-3 py-2 text-center">
+                                        <i class="bi bi-stars me-1"></i>
+
+                                        {{ $tag->message }}
+                                    </label>
+                                @endforeach
+
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>

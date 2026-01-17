@@ -35,8 +35,6 @@
                 aria-labelledby="tab-da-revisionare" tabindex="0">
 
                 <div class="col-12 mb-2">
-                    <h4> Articoli da revisionare</h4>
-
                     <div class="table-responsive">
                         <table class="table table-hover align-middle mb-0 app-revisor-table">
                             <thead class="table-light">
@@ -96,7 +94,7 @@
                 tabindex="0">
 
                 <div class="col-12 mb-2">
-                    <h4> Accettati</h4>
+
 
                     <div class="table-responsive">
                         <table class="table table-hover align-middle mb-0 app-revisor-table">
@@ -158,7 +156,6 @@
                 tabindex="0">
 
                 <div class="col-12 mb-2">
-                    <h4> Rifiutati</h4>
 
                     <div class="table-responsive">
                         <table class="table table-hover align-middle mb-0 app-revisor-table">
@@ -176,7 +173,7 @@
                                 @foreach ($article_denied as $article)
                                     <tr>
                                         {{-- Categoria --}}
-                                        <td class="app-col app-col-category">
+                                        <td class="app-col app-col-category ">
                                             <span class="app-chip">
                                                 {{ $article->category->title }}
                                             </span>

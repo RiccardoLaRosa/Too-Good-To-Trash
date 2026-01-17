@@ -94,6 +94,12 @@ h3,
     opacity: 1;
 }
 
+/* etichette no evento solo visive nella welcome */
+
+.tag-labels {
+    pointer-events: none;
+}
+
 
 
 /* =========================================================
@@ -606,7 +612,7 @@ h3,
 
 /* larghezze colonne */
 .app-revisor-table .app-col-category {
-    width: 170px;
+    width: 200px;
 }
 
 .app-revisor-table .app-col-title {
@@ -659,7 +665,7 @@ h3,
     opacity: 1;
     pointer-events: auto;
     transition: opacity .35s ease;
-  
+
 }
 
 .search-bar {
