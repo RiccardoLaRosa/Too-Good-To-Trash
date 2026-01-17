@@ -1,8 +1,15 @@
 <div>
 
     {{-- Visualizzazione Messaggio Successo --}}
-    @if (session()->has('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
+    @if (session('success'))
+        <div class="container col-8 mt-5">
+            <div
+                class="alert alert bg-primary-subtle d-flex align-items-center gap-3
+                    rounded-3 shadow-sm border-0 mb-3">
+
+                <span>{{ session('success') }}</span>
+            </div>
+        </div>
     @endif
 
     <form wire:submit='create' class="m-5 col-8 mx-auto p-4 border rounded shadow ">
@@ -74,10 +81,10 @@
                                 <div class="img-preview mx-auto shadow rounded"
                                     style="background-image: url({{ $image->temporaryUrl() }});">
                                 </div>
-                                <button type="button" class="btn mt-1 btn-danger" wire:click="removeImage({{$key}})">X</button>
+                                <button type="button" class="btn mt-1 btn-danger"
+                                    wire:click="removeImage({{ $key }})">X</button>
 
                             </div>
-
                         @endforeach
                     </div>
                 </div>

@@ -18,9 +18,9 @@
     <x-layouts.navbar></x-layouts.navbar>
 
     <main class="flex-grow-1">
-        <div class="container">
+
             <x-layouts.alerts_session />
-        </div>
+
 
         {{ $slot }}
 
