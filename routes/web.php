@@ -13,10 +13,12 @@ Route::resource('articles', ArticleController::class)->except('create');
 
 //Rotta Revisore
 Route::get('/revisor/index', [RevisorController::class, 'index'])->name('revisor.index')->middleware(['isRevisor']);
+Route::get('/revisor/show/{article}', [RevisorController::class, 'show'])->name('revisor.show')->middleware(['isRevisor']);
 
 //Rotta accettazione articoli
 Route::patch('/accept/{article}', [RevisorController::class,'accept'])->name('accept')->middleware(['isRevisor']);
 Route::patch('/reject/{article}', [RevisorController::class,'reject'])->name('reject')->middleware(['isRevisor']);
+Route::patch('/restore/{article}', [RevisorController::class,'restore'])->name('restore')->middleware(['isRevisor']);
 
 
 Route::get('/contact/revisor', [RevisorController::class,'becomeRevisor'])->name('contact.revisor')->middleware('auth');

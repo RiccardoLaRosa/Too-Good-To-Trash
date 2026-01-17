@@ -12,17 +12,18 @@
 
                             @if ($article->images->count())
                                 @foreach ($article->images as $key => $image)
-                                    @if ($loop->first) {{-- SIAMO STATI BRAVI --}}
+                                    @if ($loop->first)
+                                        {{-- SIAMO STATI BRAVI --}}
                                         <div class="carousel-item active">
-                                            <img src="{{ $image->getUrl(400,400) }}"
+                                            <img src="{{ $image->getUrl(400, 400) }}"
                                                 class="d-block w-100 object-fit-cover"
-                                                alt="Immagin {{$key + 1}} dell'articolo {{$article->title}}">
+                                                alt="Immagin {{ $key + 1 }} dell'articolo {{ $article->title }}">
                                         </div>
                                     @else
                                         <div class="carousel-item">
-                                            <img src="{{ $image->getUrl(400,400) }}"
+                                            <img src="{{ $image->getUrl(400, 400) }}"
                                                 class="d-block w-100 object-fit-cover"
-                                                alt="Immagin {{$key + 1}} dell'articolo {{$article->title}}">
+                                                alt="Immagin {{ $key + 1 }} dell'articolo {{ $article->title }}">
                                         </div>
                                     @endif
                                 @endforeach
@@ -63,7 +64,7 @@
                                 Torna alla lista
                             </a>
                         </div>
-                        @auth
+                        {{-- @auth
                             @if (auth()->user()->is_revisor && $article->is_accepted === null)
                                 <!-- TAG -->
                                 <form action="{{ route('accept', $article) }}" method="POST" class="m-0">
@@ -91,6 +92,7 @@
                                         <button class="btn btn-success px-5">
                                             <i class="bi bi-check-lg me-1"></i> Accetta
                                         </button>
+                                    </div>
                                 </form>
 
                                 <form action="{{ route('reject', $article) }}" method="POST" class="m-0">
@@ -100,9 +102,9 @@
                                         <i class="bi bi-x-lg me-1"></i> Rifiuta
                                     </button>
                                 </form>
-                        </div>
-                        @endif
-                    @endauth
+                            @endif
+                        @endauth --}}
+                    </div>
                 </div>
             </div>
         </div>
