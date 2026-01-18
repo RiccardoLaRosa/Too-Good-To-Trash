@@ -7,34 +7,33 @@
         <div class="container app-hero-content">
             <div class="row align-items-center min-vh-100 g-4">
                 <div class="col-lg-7">
-                    <span class="app-kicker">Marketplace del riuso</span>
+                    <span class="app-kicker">{{ __('ui.Second-hand marketplace' )}}</span>
 
                     <h1 class="display-5 text-white fw-bold mb-3">
-                        Salva cose buone dalla spazzatura.
+                        {{ __('ui.Save good things from the trash' )}}
                     </h1>
 
                     <p class="lead text-white-50 mb-4">
-                        Pubblica ciò che non usi più, trova occasioni vicino a te e dai una seconda vita agli oggetti.
-                        Elegante, semplice, senza sprechi.
+                        {{ __('ui.Post what you no longer use' )}}
                     </p>
 
                     <div class="d-flex flex-wrap gap-2">
-                        <a href="{{ route('articles.create') }}" class="btn btn-primary btn-lg app-pill">Inizia subito</a>
-                        <a href="{{ route('articles.index') }}" class="btn btn-outline-light btn-lg app-pill">Esplora annunci</a>
+                        <a href="{{ route('articles.create') }}" class="btn btn-primary btn-lg app-pill">{{ __('ui.Get started now' )}}</a>
+                        <a href="{{ route('articles.index') }}" class="btn btn-outline-light btn-lg app-pill">{{ __('ui.Explore ads' )}}</a>
                     </div>
 
                     <div class="d-flex flex-wrap gap-3 mt-4 text-white-50 small">
                         <div class="d-flex align-items-center gap-2">
                             <i class="bi bi-shield-check"></i>
-                            <span>Community & buone pratiche</span>
+                            <span>{{ __('ui.Community & good practices' )}}</span>
                         </div>
                         <div class="d-flex align-items-center gap-2">
                             <i class="bi bi-geo-alt"></i>
-                            <span>Ricerca per zona</span>
+                            <span>{{ __('ui.Search by area' )}}</span>
                         </div>
                         <div class="d-flex align-items-center gap-2">
                             <i class="bi bi-recycle"></i>
-                            <span>Riuso, non spreco</span>
+                            <span>{{ __('ui.Reuse not waste' )}}</span>
                         </div>
                     </div>
                 </div>
@@ -42,8 +41,8 @@
                 <div class="col-lg-5">
                     <div class="app-glass-card p-4 p-lg-5">
                         <div class="d-flex align-items-center justify-content-between mb-3">
-                            <h2 class="h5 fw-bold mb-0">In evidenza</h2>
-                            <span class="badge rounded-pill text-bg-light app-badge-soft">nuovo</span>
+                            <h2 class="h5 fw-bold mb-0">{{ __('ui.Highlighted' )}}</h2>
+                            <span class="badge rounded-pill text-bg-light app-badge-soft">{{ __('ui.New' )}}</span>
                         </div>
 
                         <div class="app-featured overflow-hidden mb-3">
@@ -54,8 +53,8 @@
 
                         <div class="d-flex align-items-start justify-content-between gap-3">
                             <div>
-                                <div class="fw-semibold">Titolo random di un oggetto</div>
-                                <div class="text-secondary small">Descrizione random di un oggetto</div>
+                                <div class="fw-semibold">{{ __('ui.Random title of an item' )}}</div>
+                                <div class="text-secondary small">{{ __('ui.Random description of an object' )}}</div>
                             </div>
                             <div class="app-price-lg">25 €</div>
                         </div>
@@ -63,20 +62,20 @@
                         <div class="row g-2 mt-3">
                             <div class="col-6">
                                 <div class="app-mini-stat p-3">
-                                    <div class="text-secondary small">Annunci oggi</div>
+                                    <div class="text-secondary small">{{ __('ui.Daily Ads' )}}</div>
                                     <div class="fw-bold">+12</div>
                                 </div>
                             </div>
                             <div class="col-6">
                                 <div class="app-mini-stat p-3">
-                                    <div class="text-secondary small">Categorie</div>
+                                    <div class="text-secondary small">{{ __('ui.Categories' )}}</div>
                                     <div class="fw-bold">10</div>
                                 </div>
                             </div>
                         </div>
 
                         <a href="{{ route('articles.index') }}" class="btn btn-dark w-100 mt-3 app-pill">
-                            Guarda le novità →
+                            {{ __('ui.See new' )}}
                         </a>
                     </div>
                 </div>
@@ -95,24 +94,24 @@
             <div class="col-md-4 card-zoom">
                 <div class="app-card p-4 h-100 text-center">
                     <div class="app-step-icon mb-2"><i class="bi bi-box-seam"></i></div>
-                    <h5 class="fw-bold mb-2">Pubblica</h5>
-                    <p class="text-secondary mb-0">Foto + titolo + prezzo. In pochi secondi sei online.</p>
+                    <h5 class="fw-bold mb-2">{{ __('ui.Publish' )}}</h5>
+                    <p class="text-secondary mb-0">{{ __('ui.Photo title price' )}}</p>
                 </div>
             </div>
 
             <div class="col-md-4 card-zoom">
                 <div class="app-card p-4 h-100 text-center">
                     <div class="app-step-icon mb-2"><i class="bi bi-compass"></i></div>
-                    <h5 class="fw-bold mb-2">Cerca</h5>
-                    <p class="text-secondary mb-0">Filtra per categorie e scopri occasioni in zona.</p>
+                    <h5 class="fw-bold mb-2">{{ __('ui.Search' )}}</h5>
+                    <p class="text-secondary mb-0">{{ __('ui.Filter by category' )}}</p>
                 </div>
             </div>
 
             <div class="col-md-4 card-zoom">
                 <div class="app-card p-4 h-100 text-center">
                     <div class="app-step-icon mb-2"><i class="bi bi-shield-check"></i></div>
-                    <h5 class="fw-bold mb-2">Recupera</h5>
-                    <p class="text-secondary mb-0">Meno sprechi, più valore alle cose.</p>
+                    <h5 class="fw-bold mb-2">{{ __('ui.Recover' )}}</h5>
+                    <p class="text-secondary mb-0">{{ __('ui.Less waste' )}}</p>
                 </div>
             </div>
         </section>
@@ -121,10 +120,10 @@
         <section>
             <div class="d-flex align-items-end justify-content-between gap-3 mb-3">
                 <div>
-                    <h2 class="h4 fw-bold mb-1">Ultimi annunci</h2>
-                    <p class="text-secondary mb-0">Le cose appena pubblicate, fresche fresche.</p>
+                    <h2 class="h4 fw-bold mb-1">{{ __('ui.Latest announcements' )}}</h2>
+                    <p class="text-secondary mb-0">{{ __('ui.Freshly released, freshly released stuff' )}}</p>
                 </div>
-                <a href="{{ route('articles.index') }}" class="app-link">Vedi tutti →</a>
+                <a href="{{ route('articles.index') }}" class="app-link">{{ __('ui.See all' )}} →</a>
             </div>
 
             <div class="row g-3">
@@ -136,7 +135,7 @@
                                 <img src="https://picsum.photos/900/700"
                                      class="w-100 app-thumb"
                                      alt="Immagine annuncio">
-                                <span class="app-thumb-badge">Nuovo</span>
+                                <span class="app-thumb-badge">{{ __('ui.New' )}}</span>
                             </a>
 
                             <div class="p-3 d-flex flex-column flex-grow-1">
@@ -159,7 +158,7 @@
                                     </a>
 
                                     <a href="{{ route('articles.show', $article) }}" class="app-link">
-                                        Dettaglio →
+                                        {{ __('ui.Detail' )}} →
                                     </a>
                                 </div>
                             </div>

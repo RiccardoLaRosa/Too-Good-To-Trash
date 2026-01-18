@@ -7,15 +7,15 @@
                     <div class="fw-bold">Too Good to Trash</div>
                 </div>
                 <p class="text-secondary mb-3">
-                    Un posto dove le cose smettono di essere “avanzi” e tornano opportunità.
+                    {{ __('ui.A place where things stop being' )}}
                 </p>
                 <div class="d-flex gap-2">
                     <a class="btn btn-outline-secondary btn-sm app-pill" href="{{ route('articles.index') }}">
-                        Esplora
+                        {{ __('ui.Explore' )}}
                     </a>
                     @auth
                         <a class="btn btn-primary btn-sm app-pill" href="{{ route('articles.create') }}">
-                            Pubblica
+                            {{ __('ui.Publish' )}}
                         </a>
                     @endauth
                 </div>
@@ -25,16 +25,16 @@
                 <div class="fw-semibold mb-2">Sito</div>
                 <ul class="list-unstyled m-0 d-grid gap-2">
                     <li><a class="app-footer-link" href="{{ route('welcome') }}">Home</a></li>
-                    <li><a class="app-footer-link" href="{{ route('articles.index') }}">Annunci</a></li>
+                    <li><a class="app-footer-link" href="{{ route('articles.index') }}">{{ __('ui.Announcements' )}}</a></li>
                     @guest
-                        <li><a class="app-footer-link" href="{{ route('login') }}">Accedi</a></li>
-                        <li><a class="app-footer-link" href="{{ route('register') }}">Registrati</a></li>
+                        <li><a class="app-footer-link" href="{{ route('login') }}">{{ __('ui.Login' )}}</a></li>
+                        <li><a class="app-footer-link" href="{{ route('register') }}">{{ __('ui.Sign up' )}}</a></li>
                     @endguest
                 </ul>
             </div>
 
             <div class="col-6 col-lg-3">
-                <div class="fw-semibold mb-2">Categorie</div>
+                <div class="fw-semibold mb-2">{{ __('ui.Categories' )}}</div>
                 <ul class="list-unstyled m-0 d-grid gap-2">
                     @foreach ($categories->take(4) as $category)
                         <li>
@@ -51,9 +51,9 @@
 
 
             <div class="col-lg-3">
-                <h4 class="fw-semibold mb-2">Diventa Revisore </h4>
+                <h4 class="fw-semibold mb-2">{{ __('ui.Become Revisor' )}}</h4>
                 <p class="text-secondary small mb-2">
-                    Inserisci la tua mail per diventare revisore!
+                    {{ __('ui.Enter your email' )}}
                 </p>
                 <form action="{{ route('contact.revisor') }}" class="d-flex flex-column gap-2" method="GET">
                     {{-- @csrf --}}
@@ -81,10 +81,10 @@
 
                     <a href="#bottom">
                         @if (auth()->check())
-                            <button class="btn btn-dark app-pill mt-2 px-5" type="submit">invia</button>
+                            <button class="btn btn-dark app-pill mt-2 px-5" type="submit">{{ __('ui.Send' )}}</button>
                         @else
                             <a href="{{ route('register') }}"><button class="btn btn-dark app-pill mt-2 px-5"
-                                    type="submit">Accedi o Registrati</button></a>
+                                    type="submit">{{ __('ui.Login or Sign up' )}}</button></a>
                         @endif
                     </a>
 
@@ -102,8 +102,8 @@
 
             <div class="d-flex gap-3">
                 <a class="app-footer-link" href="#">Privacy</a>
-                <a class="app-footer-link" href="#">Termini</a>
-                <a class="app-footer-link" href="#">Contatti</a>
+                <a class="app-footer-link" href="#">{{ __('ui.Terms' )}}</a>
+                <a class="app-footer-link" href="#">{{ __('ui.Contacts' )}}</a>
                 <a class="app-footer-link" href="#">© 2026 Too Good to Trash</a>
 
             </div>
