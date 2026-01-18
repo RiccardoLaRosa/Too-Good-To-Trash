@@ -28,14 +28,13 @@ class RevisorController extends Controller
     }
 
     public function accept (Request $request, Article $article) {
-
-        $article->setAccepted(true);
-        // dd($request->tag);
         if($request->tag){
             $article->tags()->attach($request->tag);
             $article->save();
 
         };
+        $article->setAccepted(true);
+        
         return redirect()->route('revisor.index')->with('success',"Hai accettato l'articolo $article->title");
 
     }

@@ -6,31 +6,24 @@
                 <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
 
                     {{-- Carosello Immagini --}}
+                    {{-- Carosello Immagini --}}
                     <div id="carouselExample" class="carousel slide">
 
                         <div class="carousel-inner">
 
                             @if ($article->images->count())
                                 @foreach ($article->images as $key => $image)
-                                    @if ($loop->first)
-                                        {{-- SIAMO STATI BRAVI --}}
-                                        <div class="carousel-item active">
-                                            <img src="{{ $image->getUrl(400, 400) }}"
-                                                class="d-block w-100 object-fit-cover"
-                                                alt="Immagin {{ $key + 1 }} dell'articolo {{ $article->title }}">
-                                        </div>
-                                    @else
-                                        <div class="carousel-item">
-                                            <img src="{{ $image->getUrl(400, 400) }}"
-                                                class="d-block w-100 object-fit-cover"
-                                                alt="Immagin {{ $key + 1 }} dell'articolo {{ $article->title }}">
-                                        </div>
-                                    @endif
+                                    <div class="carousel-item @if ($loop->first) active @endif">
+                                        <img src="{{ $image->getUrl(400, 400) }}" class="d-block w-100 object-fit-cover"
+                                            alt="Immagin {{ $key + 1 }} dell'articolo {{ $article->title }}">
+                                    </div>
                                 @endforeach
+                            @else
+                                <img src="{{ asset('img/no_photo/no_photo.png') }}"
+                                    class="d-block w-100 object-fit-cover" alt="No_photo">
                             @endif
 
                         </div>
-
                         <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample"
                             data-bs-slide="prev">
                             <span class="carousel-control-prev-icon" aria-hidden="true"></span>

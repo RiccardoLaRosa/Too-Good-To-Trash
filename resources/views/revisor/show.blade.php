@@ -12,21 +12,19 @@
 
                             @if ($article->images->count())
                                 @foreach ($article->images as $key => $image)
-                                    @if ($loop->first)
-                                        {{-- SIAMO STATI BRAVI --}}
-                                        <div class="carousel-item active">
-                                            <img src="{{ $image->getUrl(400, 400) }}"
-                                                class="d-block w-100 object-fit-cover"
+                                    <div
+                                        class="carousel-item @if ($loop->first) active @endif justify-content-center d-flex align-items-center div-h">
+                                        <div class="mt-5">
+                                            <img src="{{ $image->getUrl(1200, 1200) }}"
+                                                class="d-block img-fluid object-fit-cover img-show rounded"
                                                 alt="Immagin {{ $key + 1 }} dell'articolo {{ $article->title }}">
+
                                         </div>
-                                    @else
-                                        <div class="carousel-item">
-                                            <img src="{{ $image->getUrl(400, 400) }}"
-                                                class="d-block w-100 object-fit-cover"
-                                                alt="Immagin {{ $key + 1 }} dell'articolo {{ $article->title }}">
-                                        </div>
-                                    @endif
+                                    </div>
                                 @endforeach
+                            @else
+                                <img src="{{ asset('img/no_photo/no_photo.png') }}"
+                                    class="d-block w-100 object-fit-cover img-show" alt="No_photo">
                             @endif
 
                         </div>
@@ -51,14 +49,36 @@
                             <span class="app-price">{{ $article->price }} €</span>
                         </div>
 
-                        <p class="text-secondary mb-4">
-                            {{ $article->description }}
+                        <p class="text-secondary mb-3">
+                            Descrizione Articolo : {{ $article->description }}
+                        </p>
+
+                        <p class="text-secondary mb-3">
+                            Articolo Creato da : {{ $article->user->name }}
                         </p>
 
                         <div class="d-flex flex-wrap gap-2 justify-content-between">
-                            <a href="{{ route('byCategory', $article->category) }}" class="app-chip">
-                                {{ $article->category->title }}
-                            </a>
+                            <div>
+                                <a href="{{ route('byCategory', $article->category) }}" class="app-chip">
+                                    {{ $article->category->title }}
+                                </a>
+
+                                @foreach ($article->tags as $tag)
+                                    @if ($tag->id == 1)
+                                        <span class="app-chip bg-success text-white">Novità</span>
+                                    @endif
+
+                                    @if ($tag->id == 2)
+                                        <span class="app-chip bg-warning text-white">Popolare</span>
+                                    @endif
+
+                                    @if ($tag->id == 3)
+                                        <span class="app-chip bg-danger text-white">Vetrina</span>
+                                    @endif
+                                @endforeach
+
+
+                            </div>
 
                             <a href="{{ route('revisor.index') }}" class="btn btn-outline-secondary app-pill">
                                 Torna alla lista
@@ -69,33 +89,35 @@
                         @auth
 
                             <!-- TAG -->
-
-                                <div class="mb-4 mt-3">
-                                    <div class="btn-group flex-wrap gap-2 justify-content-center w-100" role="group">
-
-                                        @foreach ($tags as $tag)
-                                            <input type="checkbox" class="btn-check" id="tag{{ $tag->id }}"
-                                                value="{{ $tag->id }}" name="tag[]">
-                                            <label class="btn btn-sm btn-outline-primary rounded-pill px-3 py-2 text-center"
-                                                for="tag{{ $tag->id }}">
-                                                <i class="bi bi-stars me-1"></i>
-                                                {{ $tag->message }}
-                                            </label>
-                                        @endforeach
-                                    </div>
-                                </div>
-
-                            <!-- Pulsanti Accetta/Rifiuta -->
-
                             @if ($article->is_accepted === null)
-
-                            <div class="d-flex justify-content-center">
                                 <form action="{{ route('accept', $article) }}" method="POST" class="m-0">
                                     @csrf
                                     @method('PATCH')
-                                    <button class="btn btn-success px-5 m-3">
-                                        <i class="bi bi-check-lg me-1"></i> Accetta
-                                    </button>
+                                    <div class="mb-4 mt-3">
+                                        <div class="btn-group flex-wrap gap-2 justify-content-center w-100" role="group">
+
+                                            @foreach ($tags as $tag)
+                                                <input type="checkbox" class="btn-check" id="tag{{ $tag->id }}"
+                                                    value="{{ $tag->id }}" name="tag[]">
+                                                <label
+                                                    class="btn btn-sm btn-outline-primary rounded-pill px-3 py-2 text-center"
+                                                    for="tag{{ $tag->id }}">
+                                                    <i class="bi bi-stars me-1"></i>
+                                                    {{ $tag->message }}
+                                                </label>
+                                            @endforeach
+
+                                        </div>
+
+                                    </div>
+
+                                        <!-- Pulsanti Accetta/Rifiuta -->
+
+                                    <div class="d-flex justify-content-center">
+
+                                        <button class="btn btn-success px-5 m-3">
+                                            <i class="bi bi-check-lg me-1"></i> Accetta
+                                        </button>
                                 </form>
 
                                 <form action="{{ route('reject', $article) }}" method="POST" class="m-0">
@@ -105,23 +127,23 @@
                                         <i class="bi bi-x-lg me-1"></i> Rifiuta
                                     </button>
                                 </form>
-                            </div>
-
-
-                            @else
-                                <form action="{{ route('restore', $article) }}" method="POST" class="m-0 d-flex justify-content-center">
-                                    @csrf
-                                    @method('PATCH')
-                                    <button class="btn btn-revisor app-pill text-white app-action-btn px-5">
-                                        <i class="bi bi bi-arrow-return-left me-1"></i> Ripristina
-                                    </button>
-                                </form>
-                            @endif
-                        @endauth
-                    </div>
+                        </div>
+                    @else
+                        <div class="m-0 d-flex justify-content-center">
+                            <form action="{{ route('restore', $article) }}" method="POST" class="m-0">
+                                @csrf
+                                @method('PATCH')
+                                <button class="btn btn-revisor app-pill text-white app-action-btn px-5">
+                                    <i class="bi bi bi-arrow-return-left me-1"></i> Ripristina
+                                </button>
+                            </form>
+                        </div>
+                        @endif
+                    @endauth
                 </div>
             </div>
         </div>
+    </div>
     </div>
     </div>
 </x-layouts.layout>

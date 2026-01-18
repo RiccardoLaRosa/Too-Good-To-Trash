@@ -746,3 +746,11 @@ h3,
     height: 120px;
     width: 120px;
 }
+.div-h  {
+    height: 600px;
+}
+.img-show {
+    height: 500px;
+    width: 700px;
+    object-fit: cover;
+}

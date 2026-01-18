@@ -75,13 +75,13 @@
             <div class="row">
                 <div class="col-12">
                     <p>Anteprima immagini: </p>
-                    <div class="row border border-4 border-success rounded shadow py-4">
+                    <div class="row border border-4 border-primary rounded shadow py-4">
                         @foreach ($images as $key => $image)
-                            <div class="col d-flex flex-column align-items-center my-3">
+                            <div class="col d-flex flex-column align-items-center ">
                                 <div class="img-preview mx-auto shadow rounded"
                                     style="background-image: url({{ $image->temporaryUrl() }});">
                                 </div>
-                                <button type="button" class="btn mt-1 btn-danger"
+                                <button type="button" class="btn mt-2 btn-danger"
                                     wire:click="removeImage({{ $key }})">X</button>
 
                             </div>
@@ -92,6 +92,6 @@
         @endif
 
         {{-- Pulsante di invio --}}
-        <button type="submit" class="btn btn-primary py-2 fw-semibold">Crea</button>
+        <button type="submit" class="btn btn-primary py-2 fw-semibold mt-3">Crea</button>
     </form>
 </div>
