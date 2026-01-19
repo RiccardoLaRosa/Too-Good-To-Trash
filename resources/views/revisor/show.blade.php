@@ -12,14 +12,10 @@
 
                             @if ($article->images->count())
                                 @foreach ($article->images as $key => $image)
-                                    <div
-                                        class="carousel-item @if ($loop->first) active @endif justify-content-center d-flex align-items-center div-h">
-                                        <div class="mt-5">
-                                            <img src="{{ $image->getUrl(1200, 1200) }}"
-                                                class="d-block img-fluid object-fit-cover img-show rounded"
-                                                alt="Immagin {{ $key + 1 }} dell'articolo {{ $article->title }}">
-
-                                        </div>
+                                    <div class="carousel-item @if ($loop->first) active @endif">
+                                        <img src="{{ $image->getUrl(1200, 1200) }}"
+                                            class="d-block w-100 object-fit-cover img-show"
+                                            alt="Immagine {{ $key + 1 }} dell'articolo {{ $article->title }}">
                                     </div>
                                 @endforeach
                             @else
@@ -111,7 +107,7 @@
 
                                     </div>
 
-                                        <!-- Pulsanti Accetta/Rifiuta -->
+                                    <!-- Pulsanti Accetta/Rifiuta -->
 
                                     <div class="d-flex justify-content-center">
 

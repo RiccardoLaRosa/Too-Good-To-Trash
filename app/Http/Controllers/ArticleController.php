@@ -17,7 +17,9 @@ class ArticleController extends Controller
     {
         $categories = Category::all();
         $articles = Article::orderBy('created_at', 'desc')->take(6)->get();
-        return view('welcome', compact('articles', 'categories'));
+        $tag= Tag::findOrFail(3);
+        $articles_vetrina = $tag->articles->first();
+        return view('welcome', compact('articles', 'categories','articles_vetrina'));
     }
 
     /* Mostra la lista di tutti gli articoli con paginazione (10 per pagina). */

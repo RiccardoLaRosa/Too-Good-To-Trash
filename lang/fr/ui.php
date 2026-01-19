@@ -34,7 +34,7 @@ return [
     'Random title of an item' => "Titre aléatoire d'un article",
     'Random description of an object' => "Description aléatoire d'un objet",
     'Daily Ads' => "Annonces aujourd'hui",
-    "See new " => 'Découvrez les nouveautés',
+    "See new" => 'Découvrez les nouveautés',
     "Photo title price" => 'Photo + titre + prix. Vous êtes en ligne en quelques secondes.',
     'Search' => 'Recherche',
     'Filter by category' => 'Filtrez par catégorie et découvrez les offres locales.',

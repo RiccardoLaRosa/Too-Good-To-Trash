@@ -14,8 +14,9 @@
                             @if ($article->images->count())
                                 @foreach ($article->images as $key => $image)
                                     <div class="carousel-item @if ($loop->first) active @endif">
-                                        <img src="{{ $image->getUrl(400, 400) }}" class="d-block w-100 object-fit-cover"
-                                            alt="Immagin {{ $key + 1 }} dell'articolo {{ $article->title }}">
+                                        <img src="{{ $image->getUrl(1200, 1200) }}"
+                                            class="d-block w-100 object-fit-cover img-show"
+                                            alt="Immagine {{ $key + 1 }} dell'articolo {{ $article->title }}">
                                     </div>
                                 @endforeach
                             @else
@@ -56,24 +57,6 @@
                             <a href="{{ route('articles.index') }}" class="btn btn-outline-secondary app-pill">
                                 Torna alla lista
                             </a>
-                        </div>
-
-
-                        <!-- TAG -->
-
-                        <div class="mb-4 mt-3">
-                            <div class="btn-group flex-wrap gap-2 justify-content-center w-100 tag-labels"
-                                role="group">
-
-                                @foreach ($tags as $tag)
-                                    <label class="btn btn-sm btn-primary rounded-pill px-3 py-2 text-center">
-                                        <i class="bi bi-stars me-1"></i>
-
-                                        {{ $tag->message }}
-                                    </label>
-                                @endforeach
-
-                            </div>
                         </div>
 
                     </div>

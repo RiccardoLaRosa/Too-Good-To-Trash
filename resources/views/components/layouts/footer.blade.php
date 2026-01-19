@@ -39,7 +39,7 @@
                     @foreach ($categories->take(4) as $category)
                         <li>
                             <a class="app-footer-link" href="{{ route('byCategory', $category) }}">
-                                {{ $category->title }}
+                                {{  __("ui.$category->title") }}
                             </a>
                         </li>
                     @endforeach

@@ -18,7 +18,7 @@
                     @foreach ($categories as $category)
                         <li>
                             <a class="dropdown-item" href="{{ route('byCategory', ['category' => $category]) }}">
-                                {{ $category->title }}
+                                {{ __("ui.$category->title") }}
                             </a>
                         </li>
                     @endforeach

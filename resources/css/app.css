@@ -750,7 +750,14 @@ h3,
     height: 600px;
 }
 .img-show {
-    height: 500px;
-    width: 700px;
+    height: auto;
+    width: auto;
     object-fit: cover;
+    object-position: center;
+}
+.img-welcome {
+    height: 300px;
+    width: 400px;
+    object-fit: cover;
+    object-position: center;
 }
