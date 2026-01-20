@@ -750,14 +750,49 @@ h3,
     height: 600px;
 }
 .img-show {
-    height: auto;
-    width: auto;
+    height: 570px;
+    width: 656px;
     object-fit: cover;
     object-position: center;
 }
 .img-welcome {
-    height: 300px;
-    width: 400px;
+    height: 250px;
+    width: 100%;
     object-fit: cover;
     object-position: center;
+}
+
+.fade-alert {
+    animation: fadeSlideUp 3s forwards;
+    overflow: hidden; 
+}
+
+@keyframes fadeSlideUp {
+    0% {
+        opacity: 1;
+        max-height: 200px; 
+        margin-bottom: 1rem; 
+    }
+    80% {
+        opacity: 1;
+        max-height: 200px;
+        margin-bottom: 1rem;
+    }
+    100% {
+        opacity: 0;
+        max-height: 0;
+        margin-bottom: 0;
+    }
+}
+
+.help-text {
+    opacity: 0;
+    transform: translateX(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+}
+
+.help-button:hover .help-text {
+    opacity: 1;
+    transform: translateX(0);
 }

@@ -14,14 +14,13 @@
                         @if ($article->images->count())
                             @foreach ($article->images as $key => $image)
                                 @if ($loop->first)
-                                    {{-- TRUFFA --}}
-                                    <img src="{{ Storage::url($image->path) }}" alt="{{ $article->title }}"
+                                    <img src="{{ $image->getUrl(1000, 1000) }}" alt="{{ $article->title }}"
                                         class="img-fluid rounded me-3 img-index">
-                                @else
-                                    <img src="{{ Storage::url($image->path) }}" alt="{{ $article->title }}"
-                                        class="img-fluid rounded me-3 img-index d-none">
                                 @endif
                             @endforeach
+                        @else
+                            <img src="{{ asset('img/no_photo/no_photo.png') }}" class="img-fluid rounded me-3 img-index"
+                                alt="No_photo">
                         @endif
 
                         <!-- Testo -->

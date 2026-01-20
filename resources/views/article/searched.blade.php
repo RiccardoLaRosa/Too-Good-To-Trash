@@ -1,16 +1,24 @@
 <x-layouts.layout>
 
-    <div class= "container">
+    <div class= "container py-4">
 
         <h1 class="my-4"> Risultati della ricerca " {{ $search }} " </h1>
 
         @forelse ($articles as $article)
-                <div
-                    class="list-group-item list-group-item-dark mb-3 rounded d-flex align-items-center justify-content-between card-zoom">
+                <div class="list-group-item list-group-item-dark mb-3 rounded d-flex align-items-center justify-content-between card-zoom p-2">
 
                     <!-- Immagine -->
-                    <img src="https://picsum.photos/900/700?random=11" alt="{{ $article->title }}"
-                        class="img-fluid rounded me-3 img-index">
+                    @if ($article->images->count())
+                        @foreach ($article->images as $key => $image)
+                            @if ($loop->first)
+                                <img src="{{ $image->getUrl(1000, 1000) }}" alt="{{ $article->title }}"
+                                    class="img-fluid rounded me-3 img-index">
+                            @endif
+                        @endforeach
+                    @else
+                        <img src="{{ asset('img/no_photo/no_photo.png') }}" class="img-fluid rounded me-3 img-index"
+                            alt="No_photo">
+                    @endif
 
                     <!-- Testo -->
                     <div class="flex-grow-1 me-3">

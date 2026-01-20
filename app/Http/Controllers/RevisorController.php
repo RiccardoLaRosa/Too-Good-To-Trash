@@ -47,13 +47,12 @@ class RevisorController extends Controller
 
     public function restore(Request $request, Article $article){
         $article->setAccepted(null);
-        if ($request->tag) {
-            $article->tags()->detach($request->tag);
-            $article->save();
+        if ($article->tags()->exists()) {
+            $article->tags()->detach();
         };
         return redirect()->route('revisor.index')->with('status', "Hai rimandato l'articolo $article->title nuovamente a revisione");
-
     }
+
 
     public function becomeRevisor () {
 

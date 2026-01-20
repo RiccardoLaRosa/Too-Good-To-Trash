@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\SearchRequest;
 use App\Models\Tag;
 use App\Models\Article;
 use App\Models\Category;
@@ -16,7 +17,7 @@ class ArticleController extends Controller
     public function welcome()
     {
         $categories = Category::all();
-        $articles = Article::orderBy('created_at', 'desc')->take(6)->get();
+        $articles = Article::where('is_accepted', true)->orderBy('created_at', 'desc')->take(6)->get();
         $tag= Tag::findOrFail(3);
         $articles_vetrina = $tag->articles->first();
         return view('welcome', compact('articles', 'categories','articles_vetrina'));
@@ -25,10 +26,7 @@ class ArticleController extends Controller
     /* Mostra la lista di tutti gli articoli con paginazione (10 per pagina). */
     public function index()
     {
-        if (Auth::check() && Auth::user()->is_revisor) {
-            $articles = Article::orderBy('created_at', 'desc')->paginate(10);
-        } else
-            $articles = Article::orderBy('created_at', 'desc')->where('is_accepted', true)->paginate(10);
+        $articles = Article::where('is_accepted', true)->orderBy('created_at', 'desc')->paginate(10);
 
         return view('articles.index', compact('articles'));
     }
@@ -88,9 +86,9 @@ class ArticleController extends Controller
     } */
 
     /* Ricerca Classica Full-Text */
-    public function searchArticles(Request $request)
+    public function searchArticles(SearchRequest $request)
     {
-        $search = $request->input('search');
+        $search = $request->validated('search');
         // $articles = Article::where('title', 'LIKE', '%' . $request->search . '%')->orWhere('description', 'LIKE', '%' . $request->search . '%')->orWhereHas('category', function ($query) use ($search) {
         //     $query->where('title', 'LIKE', "%" . $search . "%");
         // })->get();
@@ -98,7 +96,7 @@ class ArticleController extends Controller
 
         $articles = Article::where('is_accepted', true)->where(function ($q) use ($search){$q->where('title', 'LIKE', "%{$search}%")->orWhere('description', 'LIKE', "%{$search}%")->orWhereHas('category', function ($query) use ($search) {
             $query->where('title', 'LIKE', "%" . $search . "%");
-        });})->get();
+        });})->take(10)->get();
         return view('article.searched', compact('articles', 'search'));
     }
 }

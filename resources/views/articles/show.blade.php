@@ -14,7 +14,7 @@
                             @if ($article->images->count())
                                 @foreach ($article->images as $key => $image)
                                     <div class="carousel-item @if ($loop->first) active @endif">
-                                        <img src="{{ $image->getUrl(1200, 1200) }}"
+                                        <img src="{{ $image->getUrl(1000, 1000) }}"
                                             class="d-block w-100 object-fit-cover img-show"
                                             alt="Immagine {{ $key + 1 }} dell'articolo {{ $article->title }}">
                                     </div>

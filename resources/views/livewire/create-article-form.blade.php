@@ -2,10 +2,10 @@
 
     {{-- Visualizzazione Messaggio Successo --}}
     @if (session('success'))
-        <div class="container col-8 mt-5">
+        <div class="container col-8 mt-5 fade-alert">
             <div
                 class="alert alert bg-primary-subtle d-flex align-items-center gap-3
-                    rounded-3 shadow-sm border-0 mb-3">
+                    rounded-3 shadow-sm border-0 mb-3 ">
 
                 <span>{{ session('success') }}</span>
             </div>

@@ -19,7 +19,7 @@
 
     <main class="flex-grow-1">
 
-            <x-layouts.alerts_session />
+        <x-layouts.alerts_session />
 
 
         {{ $slot }}
@@ -27,6 +27,18 @@
     </main>
 
     <x-layouts.footer />
+
+    <div class="d-flex position-fixed align-items-center gap-2 help-button" style="bottom: 1rem; right:1rem">
+
+        <span class="help-text text-white p-2 rounded fs-6 nowrap bg-success">Hai bisogno di aiuto?</span>
+
+        <a href="{{ route('assistance') }}" class="btn btn-primary rounded-circle shadow d-flex align-items-center justify-content-center"
+            style="width: 60px; height: 60px; bottom: 1rem; right: 1rem;">
+            <i class="bi bi-robot fs-4"></i>
+        </a>
+    </div>
+
+
 </body>
 
 </html>

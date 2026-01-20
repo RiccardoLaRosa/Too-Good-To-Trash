@@ -40,28 +40,90 @@
                     </div>
                 </div>
 
-                <div class="col-lg-5">
+                <div class="col-lg-5 col-11">
                     <div class="app-glass-card p-4 p-lg-5">
                         <div class="d-flex align-items-center justify-content-between mb-3">
 
-                            <h2 class="h5 fw-bold mb-0">{{ $articles_vetrina->title }}</h2>
+                            {{-- Articolo in Vetrina --}}
 
-                            <span class="badge rounded-pill text-bg-light app-badge-soft">{{ __('ui.New') }}</span>
+                            <h2 class="h5 fw-bold mb-0">Articoli in Evidenza</h2>  {{-- DA TRADURRE --}}
+
+                            @if($articles_vetrina)
+
+                                <span class="badge rounded-pill bg-danger me-2 fs-6">Vetrina</span>  {{-- DA TRADURRE --}}
+
+                            @else
+
+                                <span class="badge rounded-pill text-bg-light app-badge-soft me-2 fs-6">{{ __('ui.New') }}</span>
+
+                            @endif
+                            
                         </div>
+                        
+                        {{-- Se è presente un articolo in vetrina --}}
+                        @if ($articles_vetrina) 
+                        
+                            <div class="app-card app-listing-card h-100 overflow-hidden d-flex flex-column">
 
-                        <div class="app-featured overflow-hidden mb-3">
-                            <img src="https://picsum.photos/900/700?random=11" class="w-100 h-100 object-fit-cover"
-                                alt="Annuncio in evidenza">
-                        </div>
+                                {{-- Immagine Vetrina --}}
+                                @if ($articles_vetrina->images->count())
 
-                        <div class="d-flex align-items-start justify-content-between gap-3">
-                            <div>
-                                <div class="fw-semibold">{{ __('ui.Random title of an item') }}</div>
-                                <div class="text-secondary small">
-                                    {{ __('ui.Random description of an object') }}</div>
+                                    @foreach ($articles_vetrina->images as $key => $image)
+                                        <img src="{{ $image->getUrl(1000, 1000) }}" class="d-block w-100 object-fit-cover img-welcome" alt="Annuncio in evidenza">
+                                    @endforeach
+
+                                @else
+
+                                    <img src="{{ asset('img/no_photo/no_photo.png') }}" class="d-block w-100 object-fit-cover img-welcome" alt="No_photo">
+
+                                @endif
+
                             </div>
-                            <div class="app-price-lg">25 €</div>
-                        </div>
+
+                            <div class="d-flex align-items-start justify-content-between gap-3">
+
+                                <div>
+                                    <div class="fw-semibold">{{ $articles_vetrina->title }}</div>
+                                    <div class="text-secondary small">{{ $articles_vetrina->description }}</div>
+                                </div>
+
+                                <div class="app-price-lg">{{$articles_vetrina->price}}€</div>
+
+                            </div>
+
+                        @else
+
+                            <div class="app-card app-listing-card h-100 overflow-hidden d-flex flex-column">
+
+                                {{-- Immagine Vetrina --}}
+                                @if($articles->count())
+                                        @if ($articles->first()->images->count())
+
+                                            @foreach ($articles->first()->images as $key => $image)
+                                                <img src="{{ $image->getUrl(1000, 1000) }}" class="d-block w-100 object-fit-cover img-welcome" alt="Annuncio in evidenza">
+                                            @endforeach
+
+                                        @else
+
+                                            <img src="{{ asset('img/no_photo/no_photo.png') }}" class="d-block w-100 object-fit-cover img-welcome" alt="No_photo">
+
+                                        @endif
+
+                                        </div>
+
+                                        <div class="d-flex align-items-start justify-content-between gap-3 mt-2">
+
+                                            <div>
+                                                <div class="fw-semibold fs-4">{{ $articles->first()->title }}</div>
+                                                <div class="text-secondary small">{{ $articles->first()->description }}</div>
+                                            </div>
+
+                                            <div class="app-price-lg fw-semibold">{{$articles->first()->price}}€</div>
+
+                                        </div>
+                                @endif
+
+                        @endif
 
                         <div class="row g-2 mt-3">
                             <div class="col-6">
@@ -139,7 +201,7 @@
                                 @if ($article->images->count())
                                     @foreach ($article->images as $key => $image)
                                         <div class="carousel-item @if ($loop->first) active @endif">
-                                            <img src="{{ $image->getUrl(1200, 1200) }}"
+                                            <img src="{{ $image->getUrl(1000, 1000) }}"
                                                 class="d-block w-100 object-fit-cover img-welcome"
                                                 alt="Immagine {{ $key + 1 }} dell'articolo {{ $article->title }}">
                                         </div>
