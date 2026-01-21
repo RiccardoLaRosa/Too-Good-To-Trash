@@ -12,6 +12,10 @@ Route::get('/category/{category}', [ArticleController::class, 'byCategory'])->na
 Route::get('/articles/create', [ArticleController::class, 'create'])->name('articles.create')->middleware('auth');
 Route::resource('articles', ArticleController::class)->except('create');
 
+
+// Rotta dashoboard utente
+Route::get('/user/dashboard', [PublicController::class, 'dashboard'])->name('user.dashboard')->middleware('auth');
+
 //Rotta Revisore
 Route::get('/revisor/index', [RevisorController::class, 'index'])->name('revisor.index')->middleware(['isRevisor']);
 Route::get('/revisor/show/{article}', [RevisorController::class, 'show'])->name('revisor.show')->middleware(['isRevisor']);
