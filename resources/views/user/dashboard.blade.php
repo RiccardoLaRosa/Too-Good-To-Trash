@@ -73,7 +73,7 @@
                                     <div class="d-flex justify-content-between align-items-center">
                                         <h6 class="card-title">{{ $article->title }}</h6>
 
-                                        @if ($article->tags->isEmpty())
+                                        @if ($article->is_accepted === null)
                                             <span class="badge bg-secondary me-2 fs-6">In Revisione</span>
                                         @else
                                             @foreach ($article->tags as $tag)
