@@ -1,96 +1,94 @@
 <x-layouts.layout>
     <div class="container py-5">
         <div class="row justify-content-center">
-            <div class="col-lg-8 col-md-12">
+            <div class="col-lg-10 col-md-10">
 
                 <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
 
                     {{-- Carosello Immagini --}}
-                    <div id="carouselExample" class="carousel slide">
+                    @if ($article->images->count())
+                        @foreach ($article->images as $key => $image)
+                            <div class="d-flex align-items-center">
 
-                        <div class="carousel-inner">
+                                <div class="col-6 mb-2 ps-4 pt-4">
+                                    <img src="{{ $image->getUrl(1000, 1000) }}" alt="" class="img-fluid rounded-4 shadow object-fit-cover" style="height: 320px; width:100%">
+                                </div>
 
-                            @if ($article->images->count())
-                                @foreach ($article->images as $key => $image)
-
+                                <div class="col-5 ms-3 me-2">
                                     <div class="d-flex flex-column">
 
-                                        <div class="carousel-item @if ($loop->first) active @endif">
-                                            <img src="{{ $image->getUrl(1000, 1000) }}"
-                                                class="d-block w-100 object-fit-cover img-show"
-                                                alt="Immagine {{ $key + 1 }} dell'articolo {{ $article->title }}">
-                                        </div>
-                                        <div class="col-md-5 ps-3">
-                                            <div class="card-body">
+                                        {{-- label --}}
+                                        <div class=" ps-2">
+                                            <div class="card-body p-0 pe-1">
                                                 <h5>Labels</h5>
                                                 @if ($image->labels)
                                                     @foreach ($image->labels as $label)
-                                                        #{{$label}},
+                                                        #{{ $label }},
                                                     @endforeach
                                                 @else
                                                     <p class="fst-italic">No labels</p>
                                                 @endif
                                             </div>
                                         </div>
-                                        <div class="col-md-3">
-                                            <div class="card-body">
+
+
+
+                                        {{-- Ratings --}}
+                                        <div class="col-12">
+                                            <div class="card-body ps-2">
                                                 <h5>Ratings</h5>
                                                 <div class="d-flex justify-content-between align-items-center">
 
-                                                    <div class="row justify-content-center">
-                                                        <div class="col-2">
+                                                    <div
+                                                        class="d-flex justify-content-between align-items-center gap-1">
+                                                        <div class="">
                                                             <div class="text-center mx-auto {{ $image->adult }}"></div>
                                                         </div>
-                                                        <div class="col-10">adult</div>
+                                                        <div class="">adult</div>
                                                     </div>
-                                                    <div class="row justify-content-center">
-                                                        <div class="col-2">
-                                                            <div class="text-center mx-auto {{ $image->violence }}"></div>
+                                                    <div
+                                                        class="d-flex justify-content-between align-items-center gap-1">
+                                                        <div class="">
+                                                            <div class="text-center mx-auto {{ $image->violence }}">
+                                                            </div>
                                                         </div>
-                                                        <div class="col-10">violence</div>
+                                                        <div class="">violence</div>
                                                     </div>
-                                                    <div class="row justify-content-center">
-                                                        <div class="col-2">
+                                                    <div
+                                                        class="d-flex justify-content-between align-items-center gap-1">
+                                                        <div class="">
                                                             <div class="text-center mx-auto {{ $image->spoof }}"></div>
                                                         </div>
-                                                        <div class="col-10">spoof</div>
+                                                        <div class="">spoof</div>
                                                     </div>
-                                                    <div class="row justify-content-center">
-                                                        <div class="col-2">
+                                                    <div
+                                                        class="d-flex justify-content-between align-items-center gap-1">
+                                                        <div class="">
                                                             <div class="text-center mx-auto {{ $image->racy }}"></div>
                                                         </div>
-                                                        <div class="col-10">racy</div>
+                                                        <div class="">racy</div>
                                                     </div>
-                                                    <div class="row justify-content-center">
-                                                        <div class="col-2">
-                                                            <div class="text-center mx-auto {{ $image->medical }}"></div>
+                                                    <div
+                                                        class="d-flex justify-content-between align-items-center gap-1">
+                                                        <div class="">
+                                                            <div class="text-center mx-auto {{ $image->medical }}">
+                                                            </div>
                                                         </div>
-                                                        <div class="col-10">medical</div>
+                                                        <div class="">medical</div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
+
                                     </div>
-                                @endforeach
-                            @else
-                                <img src="{{ asset('img/no_photo/no_photo.png') }}"
-                                    class="d-block w-100 object-fit-cover img-show" alt="No_photo">
-                            @endif
+                                </div>
+                            </div>
+                        @endforeach
+                    @else
+                        <img src="{{ asset('img/no_photo/no_photo.png') }}" class="d-block w-100 object-fit-cover" alt="No_photo">
+                    @endif
 
-                        </div>
-
-                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample"
-                            data-bs-slide="prev">
-                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Previous</span>
-                        </button>
-                        <button class="carousel-control-next" type="button" data-bs-target="#carouselExample"
-                            data-bs-slide="next">
-                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Next</span>
-                        </button>
-                    </div>
-
+                    <hr>
                     <!-- Bottoni superiori -->
                     <div class="card-body p-4">
 

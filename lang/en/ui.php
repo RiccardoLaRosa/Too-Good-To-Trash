@@ -49,6 +49,8 @@ return [
     'Search by area and category' => 'Search by area and category',
     'Publish in 30 seconds' => 'Publish in 30 seconds',
     'Newly loaded occasions' => 'Newly loaded occasions',
+    'Featured Articles' => 'Featured Articles',
+    'Showcase'=> 'Showcase',
     //footer
     'A place where things stop being' => 'A place where things stop being “leftovers” and become opportunities again.',
     'Explore' => 'Explore',
@@ -59,4 +61,5 @@ return [
     'Terms' => 'Terms',
     'Contacts' => 'Contacts',
     'Send' => 'Send',
+    'Site' => 'Site',
 ];

@@ -7,12 +7,12 @@ return [
     'Categories' => 'Catégories',
     'Immobiliare' => 'Immobilier',
     'Veicoli' => 'Véhicules',
-    'Lavoro e servizi' => 'Emploi et services',
+    'Lavoro e Servizi' => 'Emploi et services',
     'Elettronica' => 'Électronique',
     'Casa e Giardino' => 'Maison et jardin',
     'Arredamento' => 'Meubles',
     'Moda e Accessori' => 'Mode et Accessoires',
-    'Sport e tempo libero' => 'Sports et loisirs',
+    'Sport e Tempo Libero' => 'Sports et loisirs',
     'Animali' => 'Animaux',
     'Varie' => 'Divers',
     'Login' => 'Se connecter',
@@ -49,6 +49,8 @@ return [
     'Search by area and category' => 'Recherche par zone et catégorie',
     'Publish in 30 seconds' => 'Publier dans 30 secondes',
     'Newly loaded occasions' => 'Occasions nouvellement chargées',
+    'Featured Articles'=> 'Articles en Vedette',
+    'Showcase'=> 'Vitrine',
     //footer
     'A place where things stop being' => 'Un lieu où les choses cessent d' . "'être" . ' des "restes" et redeviennent des opportunités.',
     'Explore' => 'Explorer',
@@ -59,4 +61,5 @@ return [
     'Terms' => 'Termes',
     'Contacts' => 'Contacts',
     'Send' => 'Envoyer',
+    'Site' => 'Site'
 ];

@@ -46,11 +46,11 @@
 
                             {{-- Articolo in Vetrina --}}
 
-                            <h2 class="h5 fw-bold mb-0">Articoli in Evidenza</h2>  {{-- DA TRADURRE --}}
+                            <h2 class="h5 fw-bold mb-0">{{ __('ui.Featured Articles')}}</h2>  {{-- DA TRADURRE --}}
 
                             @if($articles_vetrina)
 
-                                <span class="badge rounded-pill bg-danger me-2 fs-6">Vetrina</span>  {{-- DA TRADURRE --}}
+                                <span class="badge rounded-pill bg-danger me-2 fs-6">{{ __('ui.Showcase')}}</span>  {{-- DA TRADURRE --}}
 
                             @else
 
@@ -69,7 +69,9 @@
                                 @if ($articles_vetrina->images->count())
 
                                     @foreach ($articles_vetrina->images as $key => $image)
-                                        <img src="{{ $image->getUrl(1000, 1000) }}" class="d-block w-100 object-fit-cover img-welcome" alt="Annuncio in evidenza">
+                                        <div class="carousel-item @if ($loop->first) active @endif">
+                                            <img src="{{ $image->getUrl(1000, 1000) }}" class="d-block w-100 object-fit-cover img-welcome" alt="Annuncio in evidenza">
+                                        </div>
                                     @endforeach
 
                                 @else
@@ -100,7 +102,9 @@
                                         @if ($articles->first()->images->count())
 
                                             @foreach ($articles->first()->images as $key => $image)
-                                                <img src="{{ $image->getUrl(1000, 1000) }}" class="d-block w-100 object-fit-cover img-welcome" alt="Annuncio in evidenza">
+                                                <div class="carousel-item @if ($loop->first) active @endif">
+                                                    <img src="{{ $image->getUrl(1000, 1000) }}" class="d-block w-100 object-fit-cover img-welcome" alt="Annuncio in evidenza">
+                                                </div>
                                             @endforeach
 
                                         @else

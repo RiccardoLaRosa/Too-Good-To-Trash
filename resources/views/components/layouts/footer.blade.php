@@ -22,7 +22,7 @@
             </div>
 
             <div class="col-6 col-lg-2">
-                <div class="fw-semibold mb-2">Sito</div>
+                <div class="fw-semibold mb-2">{{ __('ui.Site')}}</div>
                 <ul class="list-unstyled m-0 d-grid gap-2">
                     <li><a class="app-footer-link" href="{{ route('welcome') }}">Home</a></li>
                     <li><a class="app-footer-link" href="{{ route('articles.index') }}">{{ __('ui.Announcements' )}}</a></li>
